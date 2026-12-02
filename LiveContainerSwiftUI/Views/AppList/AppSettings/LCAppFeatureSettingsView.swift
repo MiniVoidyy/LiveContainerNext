@@ -84,13 +84,11 @@ struct LCAppFeatureSettingsView: View {
                 Toggle("Shortcuts App Integration", isOn: $app.uiFeatureSet.shortcutsAppIntegration)
                 
                 if app.uiFeatureSet.siriShortcutEnabled {
-                    if #available(iOS 16.0, *) {
-                        Button("Donate Siri Shortcut") {
-                            LCShortcutsManager.shared.donateLaunchShortcut(
-                                for: app.appInfo.displayName(),
-                                bundleId: app.appInfo.bundleIdentifier() ?? ""
-                            )
-                        }
+                    Button("Donate Siri Shortcut") {
+                        LCShortcutsManager.shared.donateLaunchShortcut(
+                            for: app.appInfo.displayName(),
+                            bundleId: app.appInfo.bundleIdentifier() ?? ""
+                        )
                     }
                 }
             }

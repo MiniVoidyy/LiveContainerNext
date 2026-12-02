@@ -7,7 +7,6 @@
 
 import Foundation
 
-@available(iOS 16.0, *)
 class LCShortcutsManager: ObservableObject {
     static let shared = LCShortcutsManager()
 
