@@ -113,9 +113,9 @@ struct LiveContainerSwiftUIApp : SwiftUI.App {
     
     @AppStorage("appTheme", store: LCUtils.appGroupUserDefault) var appThemeRaw: String = "system"
     
-    var colorScheme: ColorScheme? {
+    var effectiveColorScheme: ColorScheme {
         switch SharedModel.AppTheme(rawValue: appThemeRaw) ?? .system {
-        case .system: return nil
+        case .system: return .light
         case .light: return .light
         case .dark: return .dark
         }
@@ -127,7 +127,7 @@ struct LiveContainerSwiftUIApp : SwiftUI.App {
                 .handlesExternalEvents(preferring: ["*"], allowing: ["*"])
                 .environmentObject(DataManager.shared.model)
                 .environmentObject(LCAppSortManager.shared)
-                .environment(\.colorScheme, colorScheme)
+                .environment(\.colorScheme, effectiveColorScheme)
         }
         
         if UIApplication.shared.supportsMultipleScenes, #available(iOS 16.1, *) {
