@@ -409,10 +409,10 @@ extension Color {
     }
     
     func toHex() -> String? {
-        guard let c = NSColor(self).usingColorSpace(.sRGB) else { return nil }
-        let r = Int(c.redComponent * 255)
-        let g = Int(c.greenComponent * 255)
-        let b = Int(c.blueComponent * 255)
+        guard let c = UIColor(self).cgColor.components else { return nil }
+        let r = Int(c[0] * 255)
+        let g = Int(c[1] * 255)
+        let b = Int(c[2] * 255)
         return String(format: "%02X%02X%02X", r, g, b)
     }
 }

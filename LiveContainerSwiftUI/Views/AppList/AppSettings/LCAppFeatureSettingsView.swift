@@ -175,7 +175,7 @@ struct LCAppFeatureSettingsView: View {
                             if app.uiFeatureSet.appTintColor.isEmpty {
                                 return Color.blue
                             }
-                            return Color(hex: app.uiFeatureSet.appTintColor)
+                            return Color(hex: app.uiFeatureSet.appTintColor) ?? .blue
                         },
                         set: { newColor in
                             app.uiFeatureSet.appTintColor = newColor.toHex() ?? ""
