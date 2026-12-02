@@ -22,6 +22,7 @@ struct LCAppFeatureSet: Codable, Equatable {
     var microphoneAccessAllowed: Bool = true
     var contactsAccessAllowed: Bool = true
     var dataEncryptionEnabled: Bool = false
+    var dontSign: Bool = false // Skip code signing for this app
 
     // Performance (Features 31-35)
     var hibernationEnabled: Bool = false

@@ -48,6 +48,7 @@ struct LCAppFeatureSettingsView: View {
                 Toggle("Microphone Access", isOn: $app.uiFeatureSet.microphoneAccessAllowed)
                 Toggle("Contacts Access", isOn: $app.uiFeatureSet.contactsAccessAllowed)
                 Toggle("Data Encryption", isOn: $app.uiFeatureSet.dataEncryptionEnabled)
+                Toggle("Skip Code Signing", isOn: $app.uiFeatureSet.dontSign)
             }
             
             // MARK: - Performance (Features 31-35)
