@@ -19,11 +19,25 @@ struct LCAppBackupView: View {
         Form {
             Section("Backups for \(app.appInfo.displayName())") {
                 if backupManager.backups.filter({ $0.appBundleId == app.appInfo.bundleIdentifier() }).isEmpty {
-                    ContentUnavailableView(
-                        "No Backups",
-                        systemImage: "arrow.down.circle",
-                        description: Text("Create a backup to save this app's data and settings.")
-                    )
+                    if #available(iOS 17.0, *) {
+                        ContentUnavailableView(
+                            "No Backups",
+                            systemImage: "arrow.down.circle",
+                            description: Text("Create a backup to save this app's data and settings.")
+                        )
+                    } else {
+                        VStack(spacing: 12) {
+                            Image(systemName: "arrow.down.circle")
+                                .font(.system(size: 50))
+                                .foregroundStyle(.secondary)
+                            Text("No Backups")
+                                .font(.headline)
+                            Text("Create a backup to save this app's data and settings.")
+                                .font(.subheadline)
+                                .foregroundStyle(.secondary)
+                        }
+                        .frame(maxWidth: .infinity, maxHeight: .infinity)
+                    }
                 } else {
                     let appBackups = backupManager.backups.filter { $0.appBundleId == app.appInfo.bundleIdentifier() }
                     ForEach(appBackups) { backup in

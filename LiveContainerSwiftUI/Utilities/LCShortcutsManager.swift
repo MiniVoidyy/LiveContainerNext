@@ -9,50 +9,44 @@ import Foundation
 import Intents
 
 @available(iOS 16.0, *)
+@available(iOS 16.0, *)
 class LCShortcutsManager: ObservableObject {
     static let shared = LCShortcutsManager()
 
     // Donate a Siri shortcut for launching an app
     func donateLaunchShortcut(for appName: String, bundleId: String) {
-        if #available(iOS 16.0, *) {
-            let intent = INStartWorkoutIntent() // Use a generic intent as placeholder
-            // INStartWorkoutIntent is used here just to demonstrate INInteraction donation
-            // In production, use a custom INIntent subclass defined in an Intent Definition file
-            let interaction = INInteraction(intent: intent, response: nil)
-            interaction.donate { error in
-                if let error = error {
-                    print("Failed to donate shortcut: \(error)")
-                }
+        let intent = INStartWorkoutIntent()
+        let interaction = INInteraction(intent: intent, response: nil)
+        interaction.donate { error in
+            if let error = error {
+                print("Failed to donate shortcut: \(error)")
             }
         }
     }
 
     // Register all apps for Siri suggestions
     func registerAllShortcuts(apps: [(name: String, bundleId: String)]) {
-        if #available(iOS 16.0, *) {
-            var interactions: [INInteraction] = []
-            for _ in apps {
-                let intent = INStartWorkoutIntent()
-                interactions.append(INInteraction(intent: intent, response: nil))
-            }
-            INInteractions.donate(interactions) { error in
-                if let error = error {
-                    print("Failed to donate shortcuts: \(error)")
-                }
+        var interactions: [INInteraction] = []
+        for _ in apps {
+            let intent = INStartWorkoutIntent()
+            interactions.append(INInteraction(intent: intent, response: nil))
+        }
+        INInteractions.donate(interactions) { error in
+            if let error = error {
+                print("Failed to donate shortcuts: \(error)")
             }
         }
     }
 
     // Clear all donated shortcuts
     func clearAllShortcuts() {
-        if #available(iOS 16.0, *) {
-            INInteractions.deleteAll { error in
-                if let error = error {
-                    print("Failed to clear shortcuts: \(error)")
-                }
+        INInteractions.deleteAll { error in
+            if let error = error {
+                print("Failed to clear shortcuts: \(error)")
             }
         }
     }
+}
 }
 
 // MARK: - Widget Configuration

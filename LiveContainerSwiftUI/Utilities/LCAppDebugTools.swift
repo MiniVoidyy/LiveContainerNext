@@ -88,7 +88,7 @@ class LCAppDebugTools: ObservableObject {
                     path: url.path,
                     name: url.lastPathComponent,
                     isDirectory: attrs?.isDirectory ?? false,
-                    size: attrs?.fileSize,
+                    size: attrs?.fileSize.map { Int64($0) },
                     modificationDate: attrs?.contentModificationDate
                 )
             }.sorted { !$0.isDirectory && $1.isDirectory ? false : $0.isDirectory && !$1.isDirectory ? true : $0.name < $1.name }

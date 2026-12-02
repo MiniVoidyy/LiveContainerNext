@@ -49,7 +49,18 @@ struct LCAppDebugView: View {
         let logs = LCAppStatsTracker.shared.crashLogs(for: app.appInfo.bundleIdentifier() ?? "")
         return Group {
             if logs.isEmpty {
-                ContentUnavailableView("No Crash Logs", systemImage: "exclamationmark.triangle")
+                if #available(iOS 17.0, *) {
+                    ContentUnavailableView("No Crash Logs", systemImage: "exclamationmark.triangle")
+                } else {
+                    VStack(spacing: 12) {
+                        Image(systemName: "exclamationmark.triangle")
+                            .font(.system(size: 50))
+                            .foregroundStyle(.secondary)
+                        Text("No Crash Logs")
+                            .font(.headline)
+                    }
+                    .frame(maxWidth: .infinity, maxHeight: .infinity)
+                }
             } else {
                 List(logs) { log in
                     VStack(alignment: .leading, spacing: 4) {
@@ -72,7 +83,18 @@ struct LCAppDebugView: View {
     private var consoleView: some View {
         Group {
             if debugTools.consoleLogs.isEmpty {
-                ContentUnavailableView("No Console Logs", systemImage: "terminal")
+                if #available(iOS 17.0, *) {
+                    ContentUnavailableView("No Console Logs", systemImage: "terminal")
+                } else {
+                    VStack(spacing: 12) {
+                        Image(systemName: "terminal")
+                            .font(.system(size: 50))
+                            .foregroundStyle(.secondary)
+                        Text("No Console Logs")
+                            .font(.headline)
+                    }
+                    .frame(maxWidth: .infinity, maxHeight: .infinity)
+                }
             } else {
                 List(debugTools.consoleLogs) { entry in
                     HStack {
@@ -107,7 +129,18 @@ struct LCAppDebugView: View {
     private var sandboxView: some View {
         Group {
             if debugTools.sandboxFiles.isEmpty {
-                ContentUnavailableView("No Files", systemImage: "folder")
+                if #available(iOS 17.0, *) {
+                    ContentUnavailableView("No Files", systemImage: "folder")
+                } else {
+                    VStack(spacing: 12) {
+                        Image(systemName: "folder")
+                            .font(.system(size: 50))
+                            .foregroundStyle(.secondary)
+                        Text("No Files")
+                            .font(.headline)
+                    }
+                    .frame(maxWidth: .infinity, maxHeight: .infinity)
+                }
             } else {
                 List(debugTools.sandboxFiles) { file in
                     HStack {
@@ -135,14 +168,39 @@ struct LCAppDebugView: View {
     
     // MARK: - Keychain
     private var keychainView: some View {
-        ContentUnavailableView("Keychain Viewer", systemImage: "key.fill", description: Text("Keychain access requires entitlements."))
+        if #available(iOS 17.0, *) {
+            ContentUnavailableView("Keychain Viewer", systemImage: "key.fill", description: Text("Keychain access requires entitlements."))
+        } else {
+            VStack(spacing: 12) {
+                Image(systemName: "key.fill")
+                    .font(.system(size: 50))
+                    .foregroundStyle(.secondary)
+                Text("Keychain Viewer")
+                    .font(.headline)
+                Text("Keychain access requires entitlements.")
+                    .font(.subheadline)
+                    .foregroundStyle(.secondary)
+            }
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
+        }
     }
     
     // MARK: - Preferences
     private var preferencesView: some View {
         Group {
             if debugTools.preferenceEntries.isEmpty {
-                ContentUnavailableView("No Preferences", systemImage: "gear")
+                if #available(iOS 17.0, *) {
+                    ContentUnavailableView("No Preferences", systemImage: "gear")
+                } else {
+                    VStack(spacing: 12) {
+                        Image(systemName: "gear")
+                            .font(.system(size: 50))
+                            .foregroundStyle(.secondary)
+                        Text("No Preferences")
+                            .font(.headline)
+                    }
+                    .frame(maxWidth: .infinity, maxHeight: .infinity)
+                }
             } else {
                 List(debugTools.preferenceEntries) { entry in
                     HStack {
@@ -163,7 +221,18 @@ struct LCAppDebugView: View {
     private var frameworksView: some View {
         Group {
             if debugTools.frameworkDeps.isEmpty {
-                ContentUnavailableView("No Frameworks", systemImage: "cube.box")
+                if #available(iOS 17.0, *) {
+                    ContentUnavailableView("No Frameworks", systemImage: "cube.box")
+                } else {
+                    VStack(spacing: 12) {
+                        Image(systemName: "cube.box")
+                            .font(.system(size: 50))
+                            .foregroundStyle(.secondary)
+                        Text("No Frameworks")
+                            .font(.headline)
+                    }
+                    .frame(maxWidth: .infinity, maxHeight: .infinity)
+                }
             } else {
                 List(debugTools.frameworkDeps) { dep in
                     HStack {
@@ -202,7 +271,18 @@ struct LCAppDebugView: View {
                     }
                 }
             } else {
-                ContentUnavailableView("No Binary Info", systemImage: "doc.text")
+                if #available(iOS 17.0, *) {
+                    ContentUnavailableView("No Binary Info", systemImage: "doc.text")
+                } else {
+                    VStack(spacing: 12) {
+                        Image(systemName: "doc.text")
+                            .font(.system(size: 50))
+                            .foregroundStyle(.secondary)
+                        Text("No Binary Info")
+                            .font(.headline)
+                    }
+                    .frame(maxWidth: .infinity, maxHeight: .infinity)
+                }
             }
         }
     }
