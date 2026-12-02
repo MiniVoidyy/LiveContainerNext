@@ -107,6 +107,87 @@ struct LCAppFeatureSettingsView: View {
                 Toggle("Signature Verification", isOn: $app.uiFeatureSet.signatureVerification)
                 Toggle("Developer Mode", isOn: $app.uiFeatureSet.developerMode)
             }
+            
+            // MARK: - Media & Input (Features 51-55)
+            Section("Media & Input") {
+                HStack {
+                    Text("Max Volume %")
+                    Spacer()
+                    Slider(value: Binding(
+                        get: { Double(app.uiFeatureSet.volumeLimitPercent) },
+                        set: { app.uiFeatureSet.volumeLimitPercent = Int($0) }
+                    ), in: 0...100, step: 10)
+                    Text("\(app.uiFeatureSet.volumeLimitPercent)%")
+                        .font(.caption2)
+                        .foregroundStyle(.secondary)
+                        .frame(width: 30)
+                }
+                
+                Toggle("Rotation Lock", isOn: $app.uiFeatureSet.rotationLock)
+                Toggle("Haptic Feedback", isOn: $app.uiFeatureSet.hapticFeedbackEnabled)
+                
+                HStack {
+                    Text("Max Brightness %")
+                    Spacer()
+                    Slider(value: Binding(
+                        get: { Double(app.uiFeatureSet.brightnessLimitPercent) },
+                        set: { app.uiFeatureSet.brightnessLimitPercent = Int($0) }
+                    ), in: 0...100, step: 10)
+                    Text("\(app.uiFeatureSet.brightnessLimitPercent)%")
+                        .font(.caption2)
+                        .foregroundStyle(.secondary)
+                        .frame(width: 30)
+                }
+                
+                Toggle("Ad Blocking", isOn: $app.uiFeatureSet.adBlockingEnabled)
+            }
+            
+            // MARK: - Privacy & Network (Features 56-60)
+            Section("Privacy & Network") {
+                Toggle("Location Spoofing", isOn: $app.uiFeatureSet.locationSpoofingEnabled)
+                Toggle("VPN Enabled", isOn: $app.uiFeatureSet.vpnEnabled)
+                Toggle("Analytics Blocking", isOn: $app.uiFeatureSet.analyticsBlockingEnabled)
+                Toggle("Block In-App Purchases", isOn: $app.uiFeatureSet.inAppPurchaseBlocked)
+                Toggle("Network Proxy", isOn: $app.uiFeatureSet.proxyEnabled)
+            }
+            
+            // MARK: - Lifecycle & Cloning (Features 61-65)
+            Section("Lifecycle & Cloning") {
+                Toggle("Auto-Launch on Boot", isOn: $app.uiFeatureSet.autoLaunchEnabled)
+                
+                HStack {
+                    Text("Usage Time Limit (min)")
+                    Spacer()
+                    TextField("0 = unlimited", text: Binding(
+                        get: { app.uiFeatureSet.usageTimeLimitMinutes == 0 ? "" : "\(app.uiFeatureSet.usageTimeLimitMinutes)" },
+                        set: { app.uiFeatureSet.usageTimeLimitMinutes = Int($0) ?? 0 }
+                    ))
+                    .keyboardType(.numberPad)
+                    .multilineTextAlignment(.trailing)
+                }
+                
+                Toggle("App Cloning", isOn: $app.uiFeatureSet.appCloningEnabled)
+                Toggle("Custom App Icon", isOn: $app.uiFeatureSet.customAppIconEnabled)
+                
+                if app.uiFeatureSet.customAppIconEnabled {
+                    ColorPicker("App Tint Color", selection: Binding(
+                        get: {
+                            if app.uiFeatureSet.appTintColor.isEmpty {
+                                return Color.blue
+                            }
+                            return Color(hex: app.uiFeatureSet.appTintColor)
+                        },
+                        set: { newColor in
+                            app.uiFeatureSet.appTintColor = newColor.toHex() ?? ""
+                        }
+                    ))
+                }
+                
+                DatePicker("App Expiration Date", selection: Binding(
+                    get: { app.uiFeatureSet.appExpirationDate ?? Date.distantFuture },
+                    set: { app.uiFeatureSet.appExpirationDate = $0 }
+                ), displayedComponents: .date)
+            }
         }
         .navigationTitle("Features")
         .navigationBarTitleDisplayMode(.inline)

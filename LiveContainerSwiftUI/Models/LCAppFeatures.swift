@@ -49,6 +49,28 @@ struct LCAppFeatureSet: Codable, Equatable {
     var appBinaryInfoEnabled: Bool = false
     var signatureVerification: Bool = false
     var developerMode: Bool = false
+
+    // Media & Input (Features 51-55)
+    var volumeLimitPercent: Int = 100 // 0-100, max volume percentage
+    var rotationLock: Bool = false // lock screen orientation
+    var hapticFeedbackEnabled: Bool = true
+    var brightnessLimitPercent: Int = 100 // 0-100, max brightness percentage
+    var adBlockingEnabled: Bool = false
+
+    // Privacy & Network (Features 56-60)
+    var locationSpoofingEnabled: Bool = false
+    var vpnEnabled: Bool = false
+    var analyticsBlockingEnabled: Bool = false
+    var inAppPurchaseBlocked: Bool = false
+    var proxyEnabled: Bool = false
+
+    // Lifecycle & Cloning (Features 61-65)
+    var autoLaunchEnabled: Bool = false // auto-launch on boot
+    var usageTimeLimitMinutes: Int = 0 // 0 = unlimited, parental controls
+    var appCloningEnabled: Bool = false // multiple instances
+    var customAppIconEnabled: Bool = false
+    var appTintColor: String = "" // hex color
+    var appExpirationDate: Date? = nil // app expires after this date
 }
 
 // MARK: - Usage Statistics

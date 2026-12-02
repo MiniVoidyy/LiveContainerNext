@@ -147,21 +147,19 @@ struct LCAppListView : View, LCAppBannerDelegate, LCAppModelDelegate {
                 
                 LazyVStack {
                     // Category Picker
-                    HStack {
+                    VStack(alignment: .leading, spacing: 6) {
                         Text("Category")
                             .font(.caption)
                             .foregroundColor(.gray)
-                        Spacer()
                         Picker("", selection: $sharedModel.selectedCategory) {
                             ForEach(SharedModel.AppCategory.allCases, id: \.self) { category in
-                                HStack {
+                                HStack(spacing: 6) {
                                     Image(systemName: category.icon)
                                     Text(category.displayName)
                                 }.tag(category)
                             }
                         }
                         .pickerStyle(.segmented)
-                        .frame(maxWidth: 300)
                     }
                     .padding(.horizontal, 12)
                     .padding(.top, 8)
