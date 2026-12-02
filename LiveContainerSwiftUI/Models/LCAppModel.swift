@@ -389,7 +389,7 @@ class LCAppModel: ObservableObject, Hashable {
         }
         // OPTIMIZATION: Skip re-signing if app was recently signed (within 24 hours)
         // or if dontSign feature is enabled
-        let shouldSkipSign = app.uiFeatureSet.dontSign ||
+        let shouldSkipSign = uiFeatureSet.dontSign ||
             wasRecentlySigned()
         
         if !shouldSkipSign {
