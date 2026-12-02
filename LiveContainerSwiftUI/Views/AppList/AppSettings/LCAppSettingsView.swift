@@ -466,16 +466,24 @@ struct LCAppSettingsView: View {
                 HStack {
                     Text("lc.appList.sort.launchCount".loc)
                     Spacer()
-                    Text("\(model.launchCount)")
-                        .foregroundStyle(.gray)
-                        .fontWeight(.medium)
+                    if #available(iOS 16.0, *) {
+                        Text("\(model.launchCount)")
+                            .foregroundStyle(.gray)
+                            .fontWeight(.medium)
+                    } else {
+                        Text("\(model.launchCount)")
+                            .foregroundStyle(.gray)
+                    }
                 }
                 HStack {
                     Text("lc.appList.sort.favorite".loc)
                     Spacer()
                     Image(systemName: model.isFavorite ? "star.fill" : "star")
                         .foregroundColor(model.isFavorite ? .yellow : .gray)
-                        .fontWeight(.medium)
+                    if #available(iOS 16.0, *) {
+                        EmptyView()
+                            .fontWeight(.medium)
+                    }
                 }
             } header: {
                 Text("lc.common.statistics")

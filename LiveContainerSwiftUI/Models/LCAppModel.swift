@@ -397,7 +397,7 @@ class LCAppModel: ObservableObject, Hashable {
                             return
                         }
                         Task {
-                            let scriptData = jitLaunchScriptJs ?? appInfo.jitLaunchScriptJs
+                            let scriptData = jitLaunchScriptJs ?? appInfo.jitLaunchScriptJs ?? ""
                             if !scriptData.isEmpty {
                                 await self.delegate?.jitLaunch(withPID: pidNumber.intValue, withScript: scriptData, appName: self.appInfo.displayName())
                             } else {
@@ -409,7 +409,7 @@ class LCAppModel: ObservableObject, Hashable {
                 }
             } else {
                 // Non-multitask JIT flow — pairing file path and waitForVPN are in UserDefaults for the delegate.
-                let scriptData = jitLaunchScriptJs ?? appInfo.jitLaunchScriptJs
+                let scriptData = jitLaunchScriptJs ?? appInfo.jitLaunchScriptJs ?? ""
                 if !scriptData.isEmpty {
                     await delegate?.jitLaunch(withScript: scriptData, appName: self.appInfo.displayName(), classicMode: classicMode)
                 } else {
@@ -510,7 +510,7 @@ class LCAppModel: ObservableObject, Hashable {
 #endif
 
         if jitNeeded {
-            let scriptData = jitLaunchScriptJs ?? appInfo.jitLaunchScriptJs
+            let scriptData = jitLaunchScriptJs ?? appInfo.jitLaunchScriptJs ?? ""
             if !scriptData.isEmpty {
                 await delegate?.jitLaunch(withScript: scriptData, appName: self.appInfo.displayName(), classicMode: classicMode)
             } else {

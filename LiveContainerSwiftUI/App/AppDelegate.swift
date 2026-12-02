@@ -74,7 +74,7 @@ import Intents
                 localizedTitle: appModel.displayName,
                 localizedSubtitle: appModel.version,
                 icon: icon,
-                userInfo: ["bundlePath": bundlePath]
+                userInfo: ["bundlePath": bundlePath] as [String: NSSecureCoding]
             )
         }
         // iOS limits the number of shortcut items (typically ~50)
