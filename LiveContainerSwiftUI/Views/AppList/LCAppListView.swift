@@ -93,8 +93,12 @@ struct LCAppListView : View, LCAppBannerDelegate, LCAppModelDelegate {
     }
     
     var filteredApps: [LCAppModel] {
+        let recentBundleIds = Set(sharedModel.recentApps)
         let apps = sortedApps.filter { app in
-            sharedModel.selectedCategory == .all || sharedModel.appCategories[app.appInfo.bundleIdentifier() ?? ""] == sharedModel.selectedCategory
+            let categoryMatch = sharedModel.selectedCategory == .all || sharedModel.appCategories[app.appInfo.bundleIdentifier() ?? ""] == sharedModel.selectedCategory
+            // When showing recent apps section, exclude them from main list to avoid duplication
+            let notRecent = sharedModel.selectedCategory == .all ? !recentBundleIds.contains(app.appInfo.bundleIdentifier() ?? "") : true
+            return categoryMatch && notRecent
         }
         if searchContext.debouncedQuery.isEmpty {
             return apps

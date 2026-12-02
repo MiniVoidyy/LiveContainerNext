@@ -67,7 +67,7 @@ import Intents
             let bundlePath = appModel.appInfo.relativeBundlePath ?? "unknown"
             let safeType = bundlePath.replacingOccurrences(of: "/", with: "_")
                                      .replacingOccurrences(of: " ", with: "_")
-            let type = "com.kdt.livecontainer.shortcut.\(safeType)"
+            let type = "com.kdt.livecontainernext.shortcut.\(safeType)"
             let icon = UIApplicationShortcutIcon(type: .play)
             return UIApplicationShortcutItem(
                 type: type,
