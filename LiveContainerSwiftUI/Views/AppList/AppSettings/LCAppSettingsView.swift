@@ -296,6 +296,17 @@ struct LCAppSettingsView: View {
                 Toggle(isOn: $model.uiIsFavorite) {
                     Text("lc.appSettings.favorite".loc)
                 }
+                // Category picker
+                Picker(selection: $model.uiCategory) {
+                    ForEach(SharedModel.AppCategory.allCases, id: \.self) { category in
+                        HStack {
+                            Image(systemName: category.icon)
+                            Text(category.displayName)
+                        }.tag(category)
+                    }
+                } label: {
+                    Text("Category")
+                }
             } footer: {
                 if model.uiIsLocked {
                     Text("lc.appSettings.hideAppDesc".loc)

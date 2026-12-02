@@ -111,12 +111,23 @@ struct LiveContainerSwiftUIApp : SwiftUI.App {
         DataManager.shared.model.tweakFolderNames = tempTweakFolderNames
     }
     
+    @AppStorage("appTheme", store: LCUtils.appGroupUserDefault) var appThemeRaw: String = "system"
+    
+    var colorScheme: ColorScheme? {
+        switch SharedModel.AppTheme(rawValue: appThemeRaw) ?? .system {
+        case .system: return nil
+        case .light: return .light
+        case .dark: return .dark
+        }
+    }
+    
     var body: some Scene {
         WindowGroup(id: "Main") {
             LCTabView()
                 .handlesExternalEvents(preferring: ["*"], allowing: ["*"])
                 .environmentObject(DataManager.shared.model)
                 .environmentObject(LCAppSortManager.shared)
+                .environment(\.colorScheme, colorScheme)
         }
         
         if UIApplication.shared.supportsMultipleScenes, #available(iOS 16.1, *) {

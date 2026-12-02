@@ -93,7 +93,9 @@ struct LCAppListView : View, LCAppBannerDelegate, LCAppModelDelegate {
     }
     
     var filteredApps: [LCAppModel] {
-        let apps = sortedApps
+        let apps = sortedApps.filter { app in
+            sharedModel.selectedCategory == .all || sharedModel.appCategories[app.appInfo.bundleIdentifier() ?? ""] == sharedModel.selectedCategory
+        }
         if searchContext.debouncedQuery.isEmpty {
             return apps
         } else {
@@ -105,7 +107,9 @@ struct LCAppListView : View, LCAppBannerDelegate, LCAppModelDelegate {
     }
     
     var filteredHiddenApps: [LCAppModel] {
-        let apps = sortedHiddenApps
+        let apps = sortedHiddenApps.filter { app in
+            sharedModel.selectedCategory == .all || sharedModel.appCategories[app.appInfo.bundleIdentifier() ?? ""] == sharedModel.selectedCategory
+        }
         if searchContext.debouncedQuery.isEmpty || !sharedModel.isHiddenAppUnlocked {
             return apps
         } else {
@@ -113,6 +117,12 @@ struct LCAppListView : View, LCAppBannerDelegate, LCAppModelDelegate {
                 app.appInfo.displayName().localizedCaseInsensitiveContains(searchContext.debouncedQuery) ||
                 app.appInfo.bundleIdentifier()!.localizedCaseInsensitiveContains(searchContext.debouncedQuery)
             }
+        }
+    }
+    
+    var recentApps: [LCAppModel] {
+        sharedModel.recentApps.compactMap { bundleId in
+            sharedModel.apps.first { $0.appInfo.bundleIdentifier() == bundleId }
         }
     }
     
@@ -132,6 +142,73 @@ struct LCAppListView : View, LCAppBannerDelegate, LCAppModelDelegate {
                 .hidden()
                 
                 LazyVStack {
+                    // Category Picker
+                    HStack {
+                        Text("Category")
+                            .font(.caption)
+                            .foregroundColor(.gray)
+                        Spacer()
+                        Picker("", selection: $sharedModel.selectedCategory) {
+                            ForEach(SharedModel.AppCategory.allCases, id: \.self) { category in
+                                HStack {
+                                    Image(systemName: category.icon)
+                                    Text(category.displayName)
+                                }.tag(category)
+                            }
+                        }
+                        .pickerStyle(.segmented)
+                        .frame(maxWidth: 300)
+                    }
+                    .padding(.horizontal, 12)
+                    .padding(.top, 8)
+                    
+                    // Recent Apps Section
+                    if !recentApps.isEmpty && sharedModel.selectedCategory == .all {
+                        VStack(alignment: .leading, spacing: 8) {
+                            HStack {
+                                Text("Recent Apps")
+                                    .font(.system(.title2).bold())
+                                Spacer()
+                                Button {
+                                    sharedModel.clearRecentApps()
+                                } label: {
+                                    Text("Clear")
+                                        .font(.caption2)
+                                        .foregroundColor(.red)
+                                }
+                            }
+                            .padding(.horizontal, 12)
+                            
+                            ScrollView(.horizontal, showsIndicators: false) {
+                                HStack(spacing: 12) {
+                                    ForEach(recentApps, id: \.self) { app in
+                                        VStack(alignment: .leading, spacing: 4) {
+                                            LCAppBanner(appModel: app, delegate: self)
+                                            HStack {
+                                                Button {
+                                                    app.toggleFavorite()
+                                                } label: {
+                                                    Image(systemName: app.isFavorite ? "star.fill" : "star")
+                                                        .foregroundColor(app.isFavorite ? .yellow : .gray)
+                                                        .font(.system(size: 12))
+                                                }
+                                                .buttonStyle(.plain)
+                                                Text("lc.appList.launchCount \(app.launchCount)")
+                                                    .font(.caption2)
+                                                    .foregroundColor(.gray)
+                                                Spacer()
+                                            }
+                                            .padding(.horizontal, 8)
+                                        }
+                                        .frame(width: 160)
+                                    }
+                                }
+                                .padding(.horizontal, 12)
+                            }
+                        }
+                        .padding(.top, 8)
+                    }
+                    
                     ForEach(filteredApps, id: \.self) { app in
                         VStack(alignment: .leading, spacing: 4) {
                             LCAppBanner(appModel: app, delegate: self)

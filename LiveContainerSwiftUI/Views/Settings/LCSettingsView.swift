@@ -53,6 +53,7 @@ struct LCSettingsView: View {
     @AppStorage("LCStrictHiding", store: LCUtils.appGroupUserDefault) var strictHiding = false
     @AppStorage("dynamicColors", store: LCUtils.appGroupUserDefault) var dynamicColors = true
     @AppStorage("darkModeIcon", store: LCUtils.appGroupUserDefault) var darkModeIcon = false
+    @AppStorage("appTheme", store: LCUtils.appGroupUserDefault) var appThemeRaw: String = "system"
     
     @AppStorage("LCSideJITServerAddress", store: LCUtils.appGroupUserDefault) var sideJITServerAddress : String = ""
     @AppStorage("LCDeviceUDID", store: LCUtils.appGroupUserDefault) var deviceUDID: String = ""
@@ -209,6 +210,17 @@ struct LCSettingsView: View {
                         Toggle(isOn: $darkModeIcon) {
                             Text("lc.settings.darkModeIcon".loc)
                         }
+                    }
+                    
+                    Picker(selection: Binding(
+                        get: { SharedModel.AppTheme(rawValue: appThemeRaw) ?? .system },
+                        set: { appThemeRaw = $0.rawValue }
+                    )) {
+                        ForEach(SharedModel.AppTheme.allCases, id: \.self) { theme in
+                            Text(theme.displayName).tag(theme)
+                        }
+                    } label: {
+                        Text("Theme")
                     }
                     
                 } header: {

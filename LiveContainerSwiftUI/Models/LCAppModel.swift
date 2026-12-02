@@ -60,6 +60,14 @@ class LCAppModel: ObservableObject, Hashable {
             appInfo.isFavorite = uiIsFavorite
         }
     }
+    /// App category for organization
+    @Published var uiCategory : SharedModel.AppCategory = .other {
+        didSet {
+            if let bundleId = appInfo.bundleIdentifier() {
+                DataManager.shared.model.setCategory(uiCategory, for: bundleId)
+            }
+        }
+    }
     @Published var uiDefaultDataFolder : String?
     @Published var uiContainers : [LCContainer]
     @Published var uiSelectedContainer : LCContainer?
@@ -211,6 +219,7 @@ class LCAppModel: ObservableObject, Hashable {
         self.uiIsLocked = appInfo.isLocked
         self.uiIsShared = appInfo.isShared
         self.uiIsFavorite = appInfo.isFavorite
+        self.uiCategory = DataManager.shared.model.category(for: appInfo.bundleIdentifier() ?? "")
         self.uiSelectedLanguage = appInfo.selectedLanguage ?? ""
         self.uiDefaultDataFolder = appInfo.dataUUID
         self.uiContainers = appInfo.containers
@@ -253,6 +262,11 @@ class LCAppModel: ObservableObject, Hashable {
     func runApp(multitask: Bool? = nil, containerFolderName : String? = nil, bundleIdOverride : String? = nil, urlStr : String? = nil, forceJIT: Bool? = nil) async throws{
         if isAppRunning {
             return
+        }
+        
+        // Track recent app launch
+        if let bundleId = appInfo.bundleIdentifier() {
+            DataManager.shared.model.addRecentApp(bundleId: bundleId)
         }
         
         if uiContainers.isEmpty {
