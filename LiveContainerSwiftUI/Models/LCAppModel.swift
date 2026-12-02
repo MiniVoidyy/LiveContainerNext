@@ -387,7 +387,14 @@ class LCAppModel: ObservableObject, Hashable {
                 isAppRunning = false
             }}
         }
-        try await signApp(force: false)
+        // OPTIMIZATION: Skip re-signing if app was recently signed (within 24 hours)
+        // or if dontSign feature is enabled
+        let shouldSkipSign = app.uiFeatureSet.dontSign ||
+            wasRecentlySigned()
+        
+        if !shouldSkipSign {
+            try await signApp(force: false)
+        }
         
         if let bundleIdOverride {
             UserDefaults.standard.set(bundleIdOverride, forKey: "selected")
@@ -465,9 +472,25 @@ class LCAppModel: ObservableObject, Hashable {
             LCAppStatsTracker.shared.recordLaunchTime(for: bundleId, duration: duration)
         }
 
+        // Mark as recently signed for fast launch cache
+        if let bundleId = appInfo.bundleIdentifier() {
+            UserDefaults.standard.set(Date(), forKey: "LCLastSignTime_\(bundleId)")
+        }
+
         await MainActor.run {
             isAppRunning = false
         }
+    }
+    
+    /// Check if the app was signed within the last 24 hours to skip re-signing
+    private func wasRecentlySigned() -> Bool {
+        guard let bundleId = appInfo.bundleIdentifier() else { return false }
+        let lastSignKey = "LCLastSignTime_\(bundleId)"
+        guard let lastSignTime = UserDefaults.standard.object(forKey: lastSignKey) as? Date else {
+            return false
+        }
+        let hoursSinceSign = Date().timeIntervalSince(lastSignTime) / 3600
+        return hoursSinceSign < 24
     }
 
     /// Launch multiple apps concurrently for faster startup.
@@ -518,6 +541,7 @@ class LCAppModel: ObservableObject, Hashable {
         }
 
         let classicMode = appInfo.defaultClassicMode
+        let fastLaunchStartTime = Date()
 
         await MainActor.run {
             isAppRunning = true
@@ -561,6 +585,17 @@ class LCAppModel: ObservableObject, Hashable {
         appInfo.lastLaunched = Date()
         appInfo.launchCount = appInfo.launchCount + 1
         appInfo.save()
+        
+        // Record launch duration for fast launch
+        if let bundleId = appInfo.bundleIdentifier() {
+            let duration = Date().timeIntervalSince(fastLaunchStartTime)
+            LCAppStatsTracker.shared.recordLaunchTime(for: bundleId, duration: duration)
+        }
+        
+        // Mark as recently signed for fast launch cache
+        if let bundleId = appInfo.bundleIdentifier() {
+            UserDefaults.standard.set(Date(), forKey: "LCLastSignTime_\(bundleId)")
+        }
     }
 
     /// Toggle favorite state for this app. Favorites can be pinned to the top of app lists.
