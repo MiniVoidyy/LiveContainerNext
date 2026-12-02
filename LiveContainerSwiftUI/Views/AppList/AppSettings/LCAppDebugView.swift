@@ -111,15 +111,15 @@ struct LCAppDebugView: View {
                     Spacer()
                 }
             }
-        }
-        .overlay(alignment: .bottomTrailing) {
-            Button {
-                debugTools.clearConsoleLogs()
-            } label: {
-                Image(systemName: "trash")
-                    .foregroundStyle(.red)
+            .overlay(alignment: .bottomTrailing) {
+                Button {
+                    debugTools.clearConsoleLogs()
+                } label: {
+                    Image(systemName: "trash")
+                        .foregroundStyle(.red)
+                }
+                .padding()
             }
-            .padding()
         }
     }
     
