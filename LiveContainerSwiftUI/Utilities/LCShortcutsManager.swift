@@ -47,7 +47,6 @@ class LCShortcutsManager: ObservableObject {
         }
     }
 }
-}
 
 // MARK: - Widget Configuration
 struct LCWidgetConfig: Codable {
