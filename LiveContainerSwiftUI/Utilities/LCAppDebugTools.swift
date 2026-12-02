@@ -81,15 +81,15 @@ class LCAppDebugTools: ObservableObject {
         }
 
         do {
-            let contents = try FileManager.default.contentsOfDirectory(at: targetURL, includingPropertiesForKeys: [.isDirectoryKey, .fileSizeKey, .modificationDateKey])
+            let contents = try FileManager.default.contentsOfDirectory(at: targetURL, includingPropertiesForKeys: [.isDirectoryKey, .fileSizeKey, .contentModificationDateKey])
             sandboxFiles = contents.map { url in
-                let attrs = try? url.resourceValues(forKeys: [.isDirectoryKey, .fileSizeKey, .modificationDateKey])
+                let attrs = try? url.resourceValues(forKeys: [.isDirectoryKey, .fileSizeKey, .contentModificationDateKey])
                 return LCAppSandboxFile(
                     path: url.path,
                     name: url.lastPathComponent,
                     isDirectory: attrs?.isDirectory ?? false,
                     size: attrs?.fileSize,
-                    modificationDate: attrs?.modificationDate
+                    modificationDate: attrs?.contentModificationDate
                 )
             }.sorted { !$0.isDirectory && $1.isDirectory ? false : $0.isDirectory && !$1.isDirectory ? true : $0.name < $1.name }
         } catch {

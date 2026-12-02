@@ -51,8 +51,8 @@ class LCAppBackupManager: ObservableObject {
         var sizeBytes: Int64 = 0
 
         // Backup app bundle
-        if let appPath = findAppPath(bundleId: bundleId) {
-            let dest = backupDir.appendingPathComponent("\(bundleId).app")
+        if let appPath = findAppPath(bundleId: appBundleId) {
+            let dest = backupDir.appendingPathComponent("\(appBundleId).app")
             try? FileManager.default.copyItem(at: appPath, to: dest)
             if let attrs = try? FileManager.default.attributesOfItem(atPath: dest.path),
                let size = attrs[.size] as? Int64 {
@@ -62,7 +62,7 @@ class LCAppBackupManager: ObservableObject {
 
         // Backup app data container
         if includesData {
-            if let dataPath = findDataPath(bundleId: bundleId) {
+            if let dataPath = findDataPath(bundleId: appBundleId) {
                 let dest = backupDir.appendingPathComponent("Data")
                 try? FileManager.default.copyItem(at: dataPath, to: dest)
                 if let size = directorySize(at: dest) {
@@ -73,14 +73,14 @@ class LCAppBackupManager: ObservableObject {
 
         // Backup settings
         if includesSettings {
-            let settings = exportAppSettings(bundleId: bundleId)
+            let settings = exportAppSettings(bundleId: appBundleId)
             let settingsFile = backupDir.appendingPathComponent("settings.json")
             try? settings.write(to: settingsFile, atomically: true, encoding: .utf8)
             sizeBytes += Int64(settings.utf8.count)
         }
 
         let record = LCAppBackupRecord(
-            appBundleId: bundleId,
+            appBundleId: appBundleId,
             appName: appName,
             backupDate: Date(),
             backupPath: backupDir.path,

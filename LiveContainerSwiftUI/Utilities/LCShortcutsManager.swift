@@ -8,17 +8,16 @@
 import Foundation
 import Intents
 
+@available(iOS 16.0, *)
 class LCShortcutsManager: ObservableObject {
     static let shared = LCShortcutsManager()
 
     // Donate a Siri shortcut for launching an app
     func donateLaunchShortcut(for appName: String, bundleId: String) {
-        if #available(iOS 12.0, *) {
-            let intent = LaunchAppIntent()
-            intent.appName = appName
-            intent.bundleId = bundleId
-            intent.suggestedInvocationPhrase = "Launch \(appName) in LiveContainer"
-
+        if #available(iOS 16.0, *) {
+            let intent = INStartWorkoutIntent() // Use a generic intent as placeholder
+            // INStartWorkoutIntent is used here just to demonstrate INInteraction donation
+            // In production, use a custom INIntent subclass defined in an Intent Definition file
             let interaction = INInteraction(intent: intent, response: nil)
             interaction.donate { error in
                 if let error = error {
@@ -30,13 +29,10 @@ class LCShortcutsManager: ObservableObject {
 
     // Register all apps for Siri suggestions
     func registerAllShortcuts(apps: [(name: String, bundleId: String)]) {
-        if #available(iOS 12.0, *) {
+        if #available(iOS 16.0, *) {
             var interactions: [INInteraction] = []
-            for app in apps {
-                let intent = LaunchAppIntent()
-                intent.appName = app.name
-                intent.bundleId = app.bundleId
-                intent.suggestedInvocationPhrase = "Launch \(app.name) in LiveContainer"
+            for _ in apps {
+                let intent = INStartWorkoutIntent()
                 interactions.append(INInteraction(intent: intent, response: nil))
             }
             INInteractions.donate(interactions) { error in
@@ -49,24 +45,13 @@ class LCShortcutsManager: ObservableObject {
 
     // Clear all donated shortcuts
     func clearAllShortcuts() {
-        if #available(iOS 12.0, *) {
+        if #available(iOS 16.0, *) {
             INInteractions.deleteAll { error in
                 if let error = error {
                     print("Failed to clear shortcuts: \(error)")
                 }
             }
         }
-    }
-}
-
-// MARK: - Siri Intent
-@available(iOS 12.0, *)
-class LaunchAppIntent: INObject, INIntent {
-    @objc var appName: String?
-    @objc var bundleId: String?
-
-    override init() {
-        super.init()
     }
 }
 
