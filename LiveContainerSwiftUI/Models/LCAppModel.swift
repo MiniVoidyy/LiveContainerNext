@@ -397,7 +397,7 @@ class LCAppModel: ObservableObject, Hashable {
                             return
                         }
                         Task {
-                            let scriptData = jitLaunchScriptJs ?? appInfo.jitLaunchScriptJs ?? ""
+                            let scriptData = self.jitLaunchScriptJs ?? self.appInfo.jitLaunchScriptJs ?? ""
                             if !scriptData.isEmpty {
                                 await self.delegate?.jitLaunch(withPID: pidNumber.intValue, withScript: scriptData, appName: self.appInfo.displayName())
                             } else {
