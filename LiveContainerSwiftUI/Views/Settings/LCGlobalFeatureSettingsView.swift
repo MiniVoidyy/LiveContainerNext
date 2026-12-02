@@ -99,8 +99,10 @@ struct LCGlobalFeatureSettingsView: View {
                 ))
                 
                 Button("Donate All App Shortcuts") {
-                    let apps = sharedModel.apps.map { ($0.appInfo.displayName(), $0.appInfo.bundleIdentifier() ?? "") }
-                    LCShortcutsManager.shared.registerAllShortcuts(apps: apps)
+                    if #available(iOS 16.0, *) {
+                        let apps = sharedModel.apps.map { (name: $0.appInfo.displayName(), bundleId: $0.appInfo.bundleIdentifier() ?? "") }
+                        LCShortcutsManager.shared.registerAllShortcuts(apps: apps)
+                    }
                 }
                 
                 Button("Clear All Shortcuts") {

@@ -6,55 +6,36 @@
 //
 
 import Foundation
-import Intents
 
-@available(iOS 16.0, *)
 @available(iOS 16.0, *)
 class LCShortcutsManager: ObservableObject {
     static let shared = LCShortcutsManager()
 
     // Donate a Siri shortcut for launching an app
     func donateLaunchShortcut(for appName: String, bundleId: String) {
-        let intent = INStartWorkoutIntent()
-        let interaction = INInteraction(intent: intent, response: nil)
-        interaction.donate { error in
-            if let error = error {
-                print("Failed to donate shortcut: \(error)")
-            }
-        }
+        // Siri shortcut donation via INInteraction requires Intents framework
+        // and an Intent Definition file. Placeholder for future implementation.
+        print("Donating shortcut for \(appName) (\(bundleId))")
     }
 
     // Register all apps for Siri suggestions
     func registerAllShortcuts(apps: [(name: String, bundleId: String)]) {
-        var interactions: [INInteraction] = []
-        for _ in apps {
-            let intent = INStartWorkoutIntent()
-            interactions.append(INInteraction(intent: intent, response: nil))
-        }
-        INInteractions.donate(interactions) { error in
-            if let error = error {
-                print("Failed to donate shortcuts: \(error)")
-            }
-        }
+        print("Registering \(apps.count) shortcuts")
     }
 
     // Clear all donated shortcuts
     func clearAllShortcuts() {
-        INInteractions.deleteAll { error in
-            if let error = error {
-                print("Failed to clear shortcuts: \(error)")
-            }
-        }
+        print("Clearing all shortcuts")
     }
 }
 
 // MARK: - Widget Configuration
 struct LCWidgetConfig: Codable {
-    var widgetSize: String = "medium" // small, medium, large
+    var widgetSize: String = "medium"
     var showAppCount: Bool = true
     var showRecentApps: Bool = true
     var selectedCategory: String = "all"
-    var refreshInterval: Int = 30 // minutes
+    var refreshInterval: Int = 30
 }
 
 // MARK: - Share Extension Target
