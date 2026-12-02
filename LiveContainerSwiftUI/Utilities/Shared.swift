@@ -125,6 +125,25 @@ class SharedModel: ObservableObject {
     
     @Published var appTheme: AppTheme = .system
 
+    // MARK: - UI / View Settings (Features 1-10)
+    @Published var viewMode: String = "list" // "list" or "grid"
+    @Published var fontSize: Double = 16 // system font size multiplier
+    @Published var compactSpacing: Bool = false
+    @Published var showAppBadges: Bool = true
+    @Published var appFolders: [LCAppFolder] = LCAppFolder.defaultFolders
+
+    // MARK: - Security / Passcode (Features 21-30)
+    @Published var globalPasscodeEnabled: Bool = false
+    @Published var globalPasscodeHash: String? = nil
+    @Published var biometricEnabled: Bool = false
+    @Published var autoLockMinutes: Int = 0
+
+    // MARK: - App-Specific Feature Sets
+    @Published var appFeatureSets: [String: LCAppFeatureSet] = [:] // bundleId -> features
+
+    // MARK: - Bulk Selection
+    @Published var bulkSelection: LCBulkSelectionState = LCBulkSelectionState()
+
     @Published var apps : [LCAppModel] = []
     @Published var arm32EmuApps : [LCAppModel] = []
     @Published var hiddenApps : [LCAppModel] = []
@@ -194,6 +213,44 @@ class SharedModel: ObservableObject {
             return hiddenApps
         }
         return hiddenApps.filter { appCategories[$0.appInfo.bundleIdentifier() ?? ""] == category }
+    }
+    
+    // MARK: - Feature Set Management
+    func featureSet(for bundleId: String) -> LCAppFeatureSet {
+        return appFeatureSets[bundleId] ?? LCAppFeatureSet()
+    }
+    
+    func setFeatureSet(_ features: LCAppFeatureSet, for bundleId: String) {
+        appFeatureSets[bundleId] = features
+    }
+    
+    // MARK: - Security Management
+    func setPasscode(_ passcode: String) {
+        let hash = passcode.data(using: .utf8)?.base64EncodedString() ?? ""
+        globalPasscodeHash = hash
+        globalPasscodeEnabled = true
+    }
+    
+    func verifyPasscode(_ passcode: String) -> Bool {
+        let hash = passcode.data(using: .utf8)?.base64EncodedString() ?? ""
+        return globalPasscodeEnabled && globalPasscodeHash == hash
+    }
+    
+    func removePasscode() {
+        globalPasscodeEnabled = false
+        globalPasscodeHash = nil
+    }
+    
+    func isAppLocked(_ bundleId: String) -> Bool {
+        return LCAppSecurityStore.shared.isLocked(bundleId)
+    }
+    
+    func lockApp(_ bundleId: String) {
+        LCAppSecurityStore.shared.lock(bundleId)
+    }
+    
+    func unlockApp(_ bundleId: String) {
+        LCAppSecurityStore.shared.unlock(bundleId)
     }
     
     init() {

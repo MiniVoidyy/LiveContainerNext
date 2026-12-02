@@ -68,6 +68,14 @@ class LCAppModel: ObservableObject, Hashable {
             }
         }
     }
+    /// Per-app feature toggles (security, performance, integration, debug)
+    @Published var uiFeatureSet : LCAppFeatureSet = LCAppFeatureSet() {
+        didSet {
+            if let bundleId = appInfo.bundleIdentifier() {
+                DataManager.shared.model.setFeatureSet(uiFeatureSet, for: bundleId)
+            }
+        }
+    }
     @Published var uiDefaultDataFolder : String?
     @Published var uiContainers : [LCContainer]
     @Published var uiSelectedContainer : LCContainer?
@@ -220,6 +228,7 @@ class LCAppModel: ObservableObject, Hashable {
         self.uiIsShared = appInfo.isShared
         self.uiIsFavorite = appInfo.isFavorite
         self.uiCategory = DataManager.shared.model.category(for: appInfo.bundleIdentifier() ?? "")
+        self.uiFeatureSet = DataManager.shared.model.featureSet(for: appInfo.bundleIdentifier() ?? "")
         self.uiSelectedLanguage = appInfo.selectedLanguage ?? ""
         self.uiDefaultDataFolder = appInfo.dataUUID
         self.uiContainers = appInfo.containers
@@ -267,7 +276,11 @@ class LCAppModel: ObservableObject, Hashable {
         // Track recent app launch
         if let bundleId = appInfo.bundleIdentifier() {
             DataManager.shared.model.addRecentApp(bundleId: bundleId)
+            LCAppStatsTracker.shared.recordLaunch(for: bundleId, appName: appInfo.displayName())
         }
+        
+        // Launch time tracking
+        let launchStartTime = Date()
         
         if uiContainers.isEmpty {
             let newName = NSUUID().uuidString
@@ -445,6 +458,12 @@ class LCAppModel: ObservableObject, Hashable {
         appInfo.lastLaunched = Date()
         appInfo.launchCount = appInfo.launchCount + 1
         appInfo.save()
+        
+        // Record launch duration
+        if let bundleId = appInfo.bundleIdentifier() {
+            let duration = Date().timeIntervalSince(launchStartTime)
+            LCAppStatsTracker.shared.recordLaunchTime(for: bundleId, duration: duration)
+        }
 
         await MainActor.run {
             isAppRunning = false

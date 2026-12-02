@@ -281,6 +281,16 @@ struct LCSettingsView: View {
                 }
 
                 Section {
+                    NavigationLink {
+                        LCGlobalFeatureSettingsView()
+                    } label: {
+                        Text("Feature Settings")
+                    }
+                } header: {
+                    Text("lc.common.miscellaneous".loc)
+                }
+
+                Section {
                     if sharedModel.multiLCStatus != 2 {
                         NavigationLink {
                             LCStorageManagementView()

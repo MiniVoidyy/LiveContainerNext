@@ -314,6 +314,35 @@ struct LCAppSettingsView: View {
                 }
             }
             
+            // Per-app Feature Settings
+            Section {
+                NavigationLink {
+                    LCAppFeatureSettingsView(app: model)
+                } label: {
+                    Text("lc.appSettings.features".loc)
+                }
+                
+                NavigationLink {
+                    LCAppStatsView(app: model)
+                } label: {
+                    Text("lc.appSettings.statistics".loc)
+                }
+                
+                NavigationLink {
+                    LCAppBackupView(app: model)
+                } label: {
+                    Text("lc.appSettings.backup".loc)
+                }
+                
+                NavigationLink {
+                    LCAppDebugView(app: model)
+                } label: {
+                    Text("lc.appSettings.debug".loc)
+                }
+            } header: {
+                Text("lc.appSettings.advanced".loc)
+            }
+            
             if #available(iOS 16.0, *) {
                 Section {
                     Picker(selection: $model.uiIsMultitaskModeSpecificed) {

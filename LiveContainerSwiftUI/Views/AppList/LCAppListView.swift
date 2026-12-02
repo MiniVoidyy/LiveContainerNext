@@ -209,27 +209,61 @@ struct LCAppListView : View, LCAppBannerDelegate, LCAppModelDelegate {
                         .padding(.top, 8)
                     }
                     
-                    ForEach(filteredApps, id: \.self) { app in
-                        VStack(alignment: .leading, spacing: 4) {
-                            LCAppBanner(appModel: app, delegate: self)
-                            HStack {
-                                Button {
-                                    app.toggleFavorite()
-                                } label: {
-                                    Image(systemName: app.isFavorite ? "star.fill" : "star")
-                                        .foregroundColor(app.isFavorite ? .yellow : .gray)
-                                        .font(.system(size: 14))
+                    Group {
+                        if sharedModel.viewMode == "grid" {
+                            let columns = [GridItem(.adaptive(minimum: 160), spacing: 12)]
+                            LazyVGrid(columns: columns, spacing: 12) {
+                                ForEach(filteredApps, id: \.self) { app in
+                                    VStack(alignment: .leading, spacing: 8) {
+                                        LCAppBanner(appModel: app, delegate: self)
+                                        HStack {
+                                            Button {
+                                                app.toggleFavorite()
+                                            } label: {
+                                                Image(systemName: app.isFavorite ? "star.fill" : "star")
+                                                    .foregroundColor(app.isFavorite ? .yellow : .gray)
+                                                    .font(.system(size: 14))
+                                            }
+                                            .buttonStyle(.plain)
+                                            Text("lc.appList.launchCount \(app.launchCount)")
+                                                .font(.caption2)
+                                                .foregroundColor(.gray)
+                                            Spacer()
+                                        }
+                                        .padding(.horizontal, 8)
+                                    }
+                                    .padding(8)
+                                    .background(sharedModel.compactSpacing ? Color.clear : Color.gray.opacity(0.1))
+                                    .cornerRadius(8)
                                 }
-                                .buttonStyle(.plain)
-                                Text("lc.appList.launchCount \(app.launchCount)")
-                                    .font(.caption2)
-                                    .foregroundColor(.gray)
-                                Spacer()
                             }
-                            .padding(.horizontal, 12)
+                        } else {
+                            LazyVStack {
+                                ForEach(filteredApps, id: \.self) { app in
+                                    VStack(alignment: .leading, spacing: 4) {
+                                        LCAppBanner(appModel: app, delegate: self)
+                                        HStack {
+                                            Button {
+                                                app.toggleFavorite()
+                                            } label: {
+                                                Image(systemName: app.isFavorite ? "star.fill" : "star")
+                                                    .foregroundColor(app.isFavorite ? .yellow : .gray)
+                                                    .font(.system(size: 14))
+                                            }
+                                            .buttonStyle(.plain)
+                                            Text("lc.appList.launchCount \(app.launchCount)")
+                                                .font(.caption2)
+                                                .foregroundColor(.gray)
+                                            Spacer()
+                                        }
+                                        .padding(.horizontal, 12)
+                                    }
+                                }
+                                .transition(.scale)
+                            }
                         }
                     }
-                    .transition(.scale)
+                    .animation(searchContext.isTyping ? nil : .easeInOut, value: filteredApps)
                 }
                 .padding()
                 .animation(searchContext.isTyping ? nil : .easeInOut, value: filteredApps)
