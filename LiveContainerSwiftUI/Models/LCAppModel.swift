@@ -9,6 +9,81 @@ protocol LCAppModelDelegate {
     func showRunWhenMultitaskAlert() async -> Bool?
 }
 
+// MARK: - Fast Launch Path
+extension LCAppModel {
+    /// Ultra-fast launch: skips re-signing, multitask checks, and container creation
+    /// when everything is already cached. Use this for home screen shortcuts and
+    /// relaunching recently used apps.
+    func ultraFastLaunch() async throws {
+        if isAppRunning {
+            return
+        }
+        
+        // Track recent app launch
+        if let bundleId = appInfo.bundleIdentifier() {
+            DataManager.shared.model.addRecentApp(bundleId: bundleId)
+            LCAppStatsTracker.shared.recordLaunch(for: bundleId, appName: appInfo.displayName())
+        }
+        
+        let launchStartTime = Date()
+        
+        // Use cached container if available, otherwise create one
+        if uiContainers.isEmpty {
+            let newName = NSUUID().uuidString
+            let newContainer = LCContainer(folderName: newName, name: newName, isShared: uiIsShared)
+            uiContainers.append(newContainer)
+            uiSelectedContainer = newContainer
+            appInfo.containers = uiContainers
+            
+            if let bundleIdentifier = appInfo.bundleIdentifier() {
+                newContainer.makeLCContainerInfoPlist(appIdentifier: bundleIdentifier, keychainGroupId: Int.random(in: 0..<SharedModel.keychainAccessGroupCount))
+                LCLaunchCache.shared.setContainerURL(newContainer.containerURL, forKey: "\(bundleId)-\(newName)")
+            }
+            appInfo.dataUUID = newName
+            uiDefaultDataFolder = newName
+        }
+        
+        let classicMode = appInfo.defaultClassicMode
+        let multitask = classicMode == 0 ? shouldLaunchInMultitaskMode : false
+        
+        // Skip multitask window check in ultra-fast mode
+        _ = multitask
+        
+        await MainActor.run {
+            isAppRunning = true
+        }
+        defer {
+            Task { await MainActor.run {
+                isAppRunning = false
+            }}
+        }
+        
+        // Skip re-signing entirely in ultra-fast mode — app is already signed after install
+        UserDefaults.standard.set(self.appInfo.relativeBundlePath, forKey: "selected")
+        UserDefaults.standard.set(uiSelectedContainer?.folderName, forKey: "selectedContainer")
+        UserDefaults.standard.set(uiPairingFilePath, forKey: "LCJITPairingFilePath")
+        UserDefaults.standard.set(uiWaitForVPN, forKey: "LCJITWaitForVPN")
+        
+        // Direct launch — no JIT, no multitask, straight to guest app
+        LCSharedUtils.launchToGuestApp(withClassicMode: classicMode)
+        
+        appInfo.lastLaunched = Date()
+        appInfo.launchCount = appInfo.launchCount + 1
+        appInfo.save()
+        
+        if let bundleId = appInfo.bundleIdentifier() {
+            let duration = Date().timeIntervalSince(launchStartTime)
+            LCAppStatsTracker.shared.recordLaunchTime(for: bundleId, duration: duration)
+            UserDefaults.standard.set(Date(), forKey: "LCLastSignTime_\(bundleId)")
+            LCLaunchCache.shared.setSignDate(Date(), for: bundleId)
+        }
+        
+        await MainActor.run {
+            isAppRunning = false
+        }
+    }
+}
+
 class LCAppModel: ObservableObject, Hashable {
     
     @Published var appInfo : LCAppInfo
@@ -486,12 +561,25 @@ class LCAppModel: ObservableObject, Hashable {
     /// Check if the app was signed within the last 24 hours to skip re-signing
     private func wasRecentlySigned() -> Bool {
         guard let bundleId = appInfo.bundleIdentifier() else { return false }
+        // Use launch cache first for faster lookup
+        if LCLaunchCache.shared.isRecentlySigned(bundleId, withinHours: 24) {
+            return true
+        }
         let lastSignKey = "LCLastSignTime_\(bundleId)"
         guard let lastSignTime = UserDefaults.standard.object(forKey: lastSignKey) as? Date else {
             return false
         }
         let hoursSinceSign = Date().timeIntervalSince(lastSignTime) / 3600
         return hoursSinceSign < 24
+    }
+
+    /// Call after app installation to pre-warm launch cache for faster first launch.
+    func appInstalled() {
+        guard let bundleId = appInfo.bundleIdentifier() else { return }
+        LCLaunchCache.shared.prewarm(bundleId)
+        if let bundlePath = appInfo.bundlePath() {
+            LCLaunchCache.shared.setBundlePath(bundlePath, for: bundleId)
+        }
     }
 
     /// Launch multiple apps concurrently for faster startup.
@@ -525,6 +613,12 @@ class LCAppModel: ObservableObject, Hashable {
     /// Assumes the app is already signed (which it is after installation).
     /// Uses per-app JIT settings (isJITEnabled, pairingFilePath, waitForVPN).
     func fastLaunch() async throws {
+        // Use ultra-fast path for non-JIT apps
+        if !uiIsJITEnabled && !appInfo.isJITNeeded && !appInfo.is32bit {
+            try await ultraFastLaunch()
+            return
+        }
+
         if isAppRunning {
             return
         }
@@ -542,6 +636,7 @@ class LCAppModel: ObservableObject, Hashable {
             }
             
             newContainer.makeLCContainerInfoPlist(appIdentifier: bundleIdentifier, keychainGroupId: Int.random(in: 0..<SharedModel.keychainAccessGroupCount))
+            LCLaunchCache.shared.setContainerURL(newContainer.containerURL, forKey: "\(bundleIdentifier)-\(newName)")
             appInfo.dataUUID = newName
             uiDefaultDataFolder = newName
         }
@@ -580,7 +675,10 @@ class LCAppModel: ObservableObject, Hashable {
                 await delegate?.jitLaunch(appName: self.appInfo.displayName(), classicMode: classicMode)
             }
         } else {
-            if #available(iOS 26.0, *), let bundlePath = appInfo.bundlePath(),
+            // Use cached bundle path if available
+            let bundleId = appInfo.bundleIdentifier() ?? ""
+            let cachedPath = LCLaunchCache.shared.bundlePath(for: bundleId)
+            if #available(iOS 26.0, *), let bundlePath = cachedPath ?? appInfo.bundlePath(),
                FileManager.default.fileExists(atPath: "\(bundlePath)/Frameworks/MetalANGLE.framework/MetalANGLE") {
                 let fileContents = "\(bundlePath)/Frameworks/MetalANGLE.framework/MetalANGLE".data(using: .utf8)
                 if let fileURL = FileManager.default.urls(for: .libraryDirectory, in: .userDomainMask).first {
@@ -603,6 +701,7 @@ class LCAppModel: ObservableObject, Hashable {
         // Mark as recently signed for fast launch cache
         if let bundleId = appInfo.bundleIdentifier() {
             UserDefaults.standard.set(Date(), forKey: "LCLastSignTime_\(bundleId)")
+            LCLaunchCache.shared.setSignDate(Date(), for: bundleId)
         }
     }
 

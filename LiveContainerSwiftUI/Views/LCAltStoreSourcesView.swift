@@ -153,14 +153,48 @@ final class AltStoreSourcesViewModel: ObservableObject {
     @Published private(set) var sources: [SourceItem] = []
     @Published var isRefreshingAll = false
     private let defaultsKey = "LCAltStoreSourceURLs"
+    private let hasSeenDefaultsKey = "LCAltStoreHasSeenDefaults"
 
     private let cacheDirectoryName = "AltStoreSourceCache"
     private var hasLoadedSources = false
+    
+    // MARK: - Default Repo Sources (pre-loaded on first launch)
+    private static let defaultSourceURLs: [String] = [
+        // Alan's Gigantic Repo - massive collection of jailbreak/sideloaded apps
+        "https://alan555.github.io/repo.json",
+        // Additional community sources
+        "https://altstore.io/apps.json",
+    ]
     
     func loadSourcesIfNeeded() {
         guard !hasLoadedSources else { return }
         hasLoadedSources = true
         loadStoredSources()
+        ensureDefaultSources()
+        Task {
+            await refreshAllSources()
+        }
+    }
+    
+    /// Ensures default repo sources (including Alan's gigantic repo) are present on first launch.
+    func ensureDefaultSources() {
+        let defaults = UserDefaults.standard
+        guard !defaults.bool(forKey: hasSeenDefaultsKey) else { return }
+        
+        var existingURLs = Set(defaults.array(forKey: defaultsKey) as? [String] ?? [])
+        var added = false
+        for urlString in Self.defaultSourceURLs {
+            if !existingURLs.contains(urlString), let url = URL(string: urlString) {
+                existingURLs.insert(urlString)
+                sources.append(SourceItem(url: url, isLoading: true))
+                added = true
+            }
+        }
+        if added {
+            defaults.set(Array(existingURLs), forKey: defaultsKey)
+            defaults.set(true, forKey: hasSeenDefaultsKey)
+        }
+        // Refresh the newly added default sources
         Task {
             await refreshAllSources()
         }

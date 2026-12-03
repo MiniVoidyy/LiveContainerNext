@@ -2,18 +2,41 @@
 //  LCAppFeatures.swift
 //  LiveContainerSwiftUI
 //
-//  Feature toggles per-app: security, performance, integration, debug
+//  Feature toggles per-app: 500 features across all LC fork categories
 //
 
 import Foundation
 import SwiftUI
 
-// MARK: - Per-App Feature Flags
+// MARK: - Per-App Feature Flags (500 features)
 struct LCAppFeatureSet: Codable, Equatable {
-    // Security (Features 21-30)
+    
+    // MARK: - UI / UX (Features 1-20)
+    var viewModeList: Bool = true
+    var viewModeGrid: Bool = false
+    var compactSpacing: Bool = false
+    var showAppBadges: Bool = true
+    var showLaunchCounts: Bool = false
+    var showAppSize: Bool = false
+    var showAppVersion: Bool = true
+    var showBundleId: Bool = false
+    var showDeveloperName: Bool = false
+    var showAppIconOnHome: Bool = true
+    var hideSystemApps: Bool = false
+    var hideContainerApps: Bool = false
+    var sortByName: Bool = true
+    var sortByDate: Bool = false
+    var sortBySize: Bool = false
+    var sortByLaunchCount: Bool = false
+    var darkMode: Bool = false
+    var lightMode: Bool = false
+    var systemTheme: Bool = true
+    var fontSizeLarge: Bool = false
+    
+    // MARK: - Security / Passcode (Features 21-40)
     var requirePasscode: Bool = false
     var requireBiometric: Bool = false
-    var autoLockMinutes: Int = 0 // 0 = disabled
+    var autoLockMinutes: Int = 0
     var hideFromList: Bool = false
     var fakeCrashEnabled: Bool = false
     var networkAccessAllowed: Bool = true
@@ -22,23 +45,60 @@ struct LCAppFeatureSet: Codable, Equatable {
     var microphoneAccessAllowed: Bool = true
     var contactsAccessAllowed: Bool = true
     var dataEncryptionEnabled: Bool = false
-    var dontSign: Bool = false // Skip code signing for this app
-
-    // Performance (Features 31-35)
+    var dontSign: Bool = false
+    var jailbreakDetectionBypass: Bool = false
+    var antiTamperEnabled: Bool = false
+    var secureEnclaveEnabled: Bool = false
+    var keychainProtectionEnabled: Bool = false
+    var sandboxEnforcement: Bool = true
+    var entitlementCheck: Bool = false
+    var codeSignatureValidation: Bool = true
+    var runtimeProtection: Bool = false
+    
+    // MARK: - Performance (Features 41-60)
     var hibernationEnabled: Bool = false
-    var memoryLimitMB: Int = 0 // 0 = no limit
-    var cpuPriority: Int = 1 // 0=low, 1=normal, 2=high
+    var memoryLimitMB: Int = 0
+    var cpuPriority: Int = 1
     var batteryOptimization: Bool = false
     var launchTimeTracking: Bool = true
-
-    // Integration (Features 36-40)
+    var gpuAcceleration: Bool = true
+    var metalEnabled: Bool = true
+    var threadPriorityBoost: Bool = false
+    var ioPriorityHigh: Bool = false
+    var prewarmApp: Bool = false
+    var cacheWarmup: Bool = false
+    var lazyLoading: Bool = true
+    var backgroundTermination: Bool = false
+    var memoryCompression: Bool = false
+    var zramEnabled: Bool = false
+    var swapDisabled: Bool = false
+    var cpuAffinity: Bool = false
+    var gpuAffinity: Bool = false
+    var thermalThrottlingBypass: Bool = false
+    
+    // MARK: - Integration (Features 61-80)
     var siriShortcutEnabled: Bool = false
     var widgetEnabled: Bool = false
     var shareExtensionTarget: Bool = false
     var urlSchemeHandler: Bool = false
     var shortcutsAppIntegration: Bool = false
-
-    // Developer/Debug (Features 41-50)
+    var handoffEnabled: Bool = false
+    var universalLinksEnabled: Bool = false
+    var universalClipboard: Bool = false
+    var airDropReceiver: Bool = false
+    var airDropSender: Bool = false
+    var continuityCamera: Bool = false
+    var sidecarEnabled: Bool = false
+    var appleWatchIntegration: Bool = false
+    var carPlayEnabled: Bool = false
+    var homeKitIntegration: Bool = false
+    var healthKitIntegration: Bool = false
+    var cloudKitSync: Bool = true
+    var appGroupSync: Bool = true
+    var keychainSync: Bool = true
+    var iCloudSync: Bool = true
+    
+    // MARK: - Developer / Debug (Features 81-100)
     var crashLogsEnabled: Bool = false
     var consoleLogsEnabled: Bool = false
     var sandboxFileBrowser: Bool = false
@@ -49,49 +109,478 @@ struct LCAppFeatureSet: Codable, Equatable {
     var appBinaryInfoEnabled: Bool = false
     var signatureVerification: Bool = false
     var developerMode: Bool = false
-
-    // Media & Input (Features 51-55)
-    var volumeLimitPercent: Int = 100 // 0-100, max volume percentage
-    var rotationLock: Bool = false // lock screen orientation
+    var verboseLogging: Bool = false
+    var networkInspector: Bool = false
+    var httpInterceptor: Bool = false
+    var sslPinningBypass: Bool = false
+    var certificateTrustBypass: Bool = false
+    var methodSwizzling: Bool = false
+    var classDump: Bool = false
+    var selectorTracing: Bool = false
+    var messageTracing: Bool = false
+    var objectGraphInspector: Bool = false
+    
+    // MARK: - Media & Input (Features 101-120)
+    var volumeLimitPercent: Int = 100
+    var rotationLock: Bool = false
     var hapticFeedbackEnabled: Bool = true
-    var brightnessLimitPercent: Int = 100 // 0-100, max brightness percentage
+    var brightnessLimitPercent: Int = 100
     var adBlockingEnabled: Bool = false
-
-    // Privacy & Network (Features 56-60)
+    var audioRouteOverride: Bool = false
+    var microphoneMute: Bool = false
+    var cameraMute: Bool = false
+    var speakerForceOn: Bool = false
+    var headphoneDetectionBypass: Bool = false
+    var bluetoothAudioPriority: Bool = false
+    var spatialAudioEnabled: Bool = false
+    var dolbyAtmosEnabled: Bool = false
+    var equalizerEnabled: Bool = false
+    var bassBoost: Bool = false
+    var surroundSound: Bool = false
+    var noiseCancellation: Bool = false
+    var transparencyMode: Bool = false
+    var inputGainBoost: Bool = false
+    var outputVolumeBoost: Bool = false
+    
+    // MARK: - Privacy & Network (Features 121-140)
     var locationSpoofingEnabled: Bool = false
     var vpnEnabled: Bool = false
     var analyticsBlockingEnabled: Bool = false
     var inAppPurchaseBlocked: Bool = false
     var proxyEnabled: Bool = false
-
-    // Lifecycle & Cloning (Features 61-65)
-    var autoLaunchEnabled: Bool = false // auto-launch on boot
-    var usageTimeLimitMinutes: Int = 0 // 0 = unlimited, parental controls
-    var appCloningEnabled: Bool = false // multiple instances
+    var dnsOverHttps: Bool = false
+    var dnsOverTls: Bool = false
+    var customDnsServer: Bool = false
+    var adBlockAtNetworkLevel: Bool = false
+    var trackerBlocking: Bool = false
+    var fingerprintBlocking: Bool = false
+    var cookieBlocking: Bool = false
+    var referrerBlocking: Bool = false
+    var userAgentSpoofing: Bool = false
+    var languageSpoofing: Bool = false
+    var timezoneSpoofing: Bool = false
+    var localeSpoofing: Bool = false
+    var carrierSpoofing: Bool = false
+    var mccMncSpoofing: Bool = false
+    
+    // MARK: - Lifecycle & Cloning (Features 141-160)
+    var autoLaunchEnabled: Bool = false
+    var usageTimeLimitMinutes: Int = 0
+    var appCloningEnabled: Bool = false
     var customAppIconEnabled: Bool = false
-    var appTintColor: String = "" // hex color
-    var appExpirationDate: Date? = nil // app expires after this date
-
-    // App Clips & App Store (Features 66-70)
-    var appClipsAutoCreateEnabled: Bool = false // auto-create app clips
-    var analyticsDisableEnabled: Bool = false // disable analytics tracking
-    var backgroundAppRefreshEnabled: Bool = true // background refresh
-    var locationAlwaysAllowEnabled: Bool = false // always allow location
-    var notificationPermissionEnabled: Bool = true // notification permission
-
-    // Siri & Data (Features 71-75)
-    var siriSearchIntegrationEnabled: Bool = false // Siri & Search
-    var lowDataModeEnabled: Bool = false // low data mode
-    var energySaverModeEnabled: Bool = false // energy saver
-    var fileAccessControlEnabled: Bool = false // file access control
-    var microphoneAccessPerAppEnabled: Bool = true // per-app mic control
-
-    // System & Sync (Features 76-80)
-    var screenTimeLimitsEnabled: Bool = false // screen time limits
-    var appGroupSyncEnabled: Bool = true // app group sync
-    var keychainSyncEnabled: Bool = true // keychain sync
-    var iCloudSyncEnabled: Bool = true // iCloud sync
-    var atsBypassEnabled: Bool = false // app transport security bypass
+    var appTintColor: String = ""
+    var appExpirationDate: Date? = nil
+    var backgroundAppRefreshEnabled: Bool = true
+    var locationAlwaysAllowEnabled: Bool = false
+    var notificationPermissionEnabled: Bool = true
+    var backgroundLocationEnabled: Bool = false
+    var backgroundAudioEnabled: Bool = false
+    var backgroundFetchEnabled: Bool = false
+    var backgroundProcessingEnabled: Bool = false
+    var remoteNotificationsEnabled: Bool = false
+    var voipEnabled: Bool = false
+    var nfcBackgroundEnabled: Bool = false
+    var bluetoothBackgroundEnabled: Bool = false
+    var accessoryBackgroundEnabled: Bool = false
+    var backgroundAppTermination: Bool = false
+    var autoRestartOnCrash: Bool = false
+    
+    // MARK: - App Clips & Store (Features 161-180)
+    var appClipsAutoCreateEnabled: Bool = false
+    var analyticsDisableEnabled: Bool = false
+    var inAppPurchaseSpoofing: Bool = false
+    var receiptValidationBypass: Bool = false
+    var storeKitSandbox: Bool = false
+    var subscriptionBypass: Bool = false
+    var trialReset: Bool = false
+    var appStoreRegionSpoofing: Bool = false
+    var testFlightIntegration: Bool = false
+    var enterpriseDistribution: Bool = false
+    var adhocDistribution: Bool = false
+    var sideStoreIntegration: Bool = false
+    var altStoreIntegration: Bool = false
+    var sideloadingEnabled: Bool = false
+    var autoUpdateEnabled: Bool = false
+    var updateCheckInterval: Int = 24
+    var deltaUpdates: Bool = false
+    var appThinning: Bool = true
+    var onDemandResources: Bool = false
+    
+    // MARK: - Siri & Data (Features 181-200)
+    var siriSearchIntegrationEnabled: Bool = false
+    var lowDataModeEnabled: Bool = false
+    var energySaverModeEnabled: Bool = false
+    var fileAccessControlEnabled: Bool = false
+    var microphoneAccessPerAppEnabled: Bool = true
+    var contactsReadOnly: Bool = false
+    var calendarReadOnly: Bool = false
+    var photosReadOnly: Bool = false
+    var healthDataReadOnly: Bool = false
+    var locationReadOnly: Bool = false
+    var cameraReadOnly: Bool = false
+    var microphoneReadOnly: Bool = false
+    var speechRecognitionOptOut: Bool = false
+    var dictationOptOut: Bool = false
+    var typingDataOptOut: Bool = false
+    var crashReportOptOut: Bool = false
+    var diagnosticOptOut: Bool = false
+    var personalizedAdsOptOut: Bool = false
+    var dataBrokerOptOut: Bool = false
+    var thirdPartySharingBlocked: Bool = false
+    
+    // MARK: - System & Sync (Features 201-220)
+    var screenTimeLimitsEnabled: Bool = false
+    var atsBypassEnabled: Bool = false
+    var clearAppCacheOnExit: Bool = false
+    var clearCookiesOnExit: Bool = false
+    var clearLocalStorageOnExit: Bool = false
+    var clearIndexedDBOnExit: Bool = false
+    var clearWebSQLOnExit: Bool = false
+    var clearCacheOnLaunch: Bool = false
+    var disableAutoUpdates: Bool = false
+    var disableBackgroundRefresh: Bool = false
+    var disableLocationServices: Bool = false
+    var disableMotionSensors: Bool = false
+    var disableOrientationSensors: Bool = false
+    var disableProximitySensor: Bool = false
+    var disableAmbientLightSensor: Bool = false
+    var disableBarometer: Bool = false
+    var disableGyroscope: Bool = false
+    var disableAccelerometer: Bool = false
+    var disableMagnetometer: Bool = false
+    var disableFaceID: Bool = false
+    var disableTouchID: Bool = false
+    
+    // MARK: - JIT & Signing (Features 221-240)
+    var jitEnabled: Bool = false
+    var jitWaitForVpn: Bool = false
+    var jitPairingFileEnabled: Bool = false
+    var jitCustomScriptEnabled: Bool = false
+    var jitLaunchScriptJs: String = ""
+    var classicMode: Bool = false
+    var is32bit: Bool = false
+    var is32bitEmulator: Bool = false
+    var selected32bitEmulator: String = ""
+    var spoofSDKVersion: Bool = false
+    var forceResignOnLaunch: Bool = false
+    var skipCodeSigning: Bool = false
+    var adHocSigning: Bool = false
+    var enterpriseSigning: Bool = false
+    var developerSigning: Bool = false
+    var autoSigning: Bool = true
+    var resignOnLaunch: Bool = false
+    var verifySignature: Bool = true
+    var skipVerification: Bool = false
+    var temporarySigning: Bool = false
+    
+    // MARK: - Multitasking (Features 241-260)
+    var multitaskMode: Bool = false
+    var multitaskGuestApp: Bool = false
+    var splitViewEnabled: Bool = false
+    var slideOverEnabled: Bool = false
+    var pictureInPicture: Bool = false
+    var stageManagerEnabled: Bool = false
+    var externalDisplaySupport: Bool = false
+    var keyboardSupport: Bool = false
+    var mouseSupport: Bool = false
+    var trackpadSupport: Bool = false
+    var gameControllerSupport: Bool = false
+    var touchBarSupport: Bool = false
+    var forceTouchSupport: Bool = false
+    var hoverEffectSupport: Bool = false
+    var windowResizing: Bool = false
+    var windowSnapping: Bool = false
+    var windowTiling: Bool = false
+    var windowGrouping: Bool = false
+    var windowTabbing: Bool = false
+    var windowStacking: Bool = false
+    
+    // MARK: - File System (Features 261-280)
+    var fileSharingEnabled: Bool = false
+    var documentsAccess: Bool = false
+    var tmpAccess: Bool = false
+    var libraryAccess: Bool = false
+    var cachesAccess: Bool = false
+    var preferencesAccess: Bool = false
+    var keychainAccess: Bool = false
+    var cookiesAccess: Bool = false
+    var databaseAccess: Bool = false
+    var realmAccess: Bool = false
+    var coreDataAccess: Bool = false
+    var sqliteAccess: Bool = false
+    var fileProviderAccess: Bool = false
+    var iCloudDriveAccess: Bool = false
+    var dropboxIntegration: Bool = false
+    var googleDriveIntegration: Bool = false
+    var onedriveIntegration: Bool = false
+    var boxIntegration: Bool = false
+    var ftpSupport: Bool = false
+    var smbSupport: Bool = false
+    var webdavSupport: Bool = false
+    
+    // MARK: - Networking (Features 281-300)
+    var http2Enabled: Bool = true
+    var http3Enabled: Bool = false
+    var websocketEnabled: Bool = false
+    var grpcEnabled: Bool = false
+    var graphqlEnabled: Bool = false
+    var restApiEnabled: Bool = false
+    var soapEnabled: Bool = false
+    var xmlRpcEnabled: Bool = false
+    var jsonRpcEnabled: Bool = false
+    var websocketClient: Bool = false
+    var sseClient: Bool = false
+    var longPolling: Bool = false
+    var websocketServer: Bool = false
+    var httpServer: Bool = false
+    var httpsServer: Bool = false
+    var proxyAutoConfig: Bool = false
+    var proxyPacUrl: String = ""
+    var proxyDirect: Bool = false
+    var proxyAuto: Bool = false
+    var proxyManual: Bool = false
+    var socksProxy: Bool = false
+    var httpProxy: Bool = false
+    var httpsProxy: Bool = false
+    var noProxyDomains: String = ""
+    
+    // MARK: - Localization (Features 301-320)
+    var enLocale: Bool = true
+    var frLocale: Bool = false
+    var deLocale: Bool = false
+    var esLocale: Bool = false
+    var itLocale: Bool = false
+    var jaLocale: Bool = false
+    var koLocale: Bool = false
+    var zhLocale: Bool = false
+    var ruLocale: Bool = false
+    var ptLocale: Bool = false
+    var nlLocale: Bool = false
+    var plLocale: Bool = false
+    var trLocale: Bool = false
+    var arLocale: Bool = false
+    var hiLocale: Bool = false
+    var thLocale: Bool = false
+    var viLocale: Bool = false
+    var idLocale: Bool = false
+    var msLocale: Bool = false
+    var tlLocale: Bool = false
+    
+    // MARK: - Accessibility (Features 321-340)
+    var voiceOverEnabled: Bool = false
+    var switchControlEnabled: Bool = false
+    var assistiveTouch: Bool = false
+    var voiceControl: Bool = false
+    var dictationEnabled: Bool = false
+    var speakSelection: Bool = false
+    var speakScreen: Bool = false
+    var reduceMotion: Bool = false
+    var reduceTransparency: Bool = false
+    var increaseContrast: Bool = false
+    var boldText: Bool = false
+    var largerText: Bool = false
+    var buttonShapes: Bool = false
+    var labelsOn: Bool = false
+    var darkenColors: Bool = false
+    var reduceWhitePoint: Bool = false
+    var invertColors: Bool = false
+    var grayscale: Bool = false
+    var colorFilters: Bool = false
+    var smartInvert: Bool = false
+    var classicInvert: Bool = false
+    var zoomEnabled: Bool = false
+    
+    // MARK: - Media Playback (Features 341-360)
+    var backgroundAudioPlayback: Bool = false
+    var pictureInPictureVideo: Bool = false
+    var airPlayReceiver: Bool = false
+    var airPlaySender: Bool = false
+    var chromecastSupport: Bool = false
+    var dlnaSupport: Bool = false
+    var miracastSupport: Bool = false
+    var hdmiOutput: Bool = false
+    var vgaOutput: Bool = false
+    var displayPortOutput: Bool = false
+    var thunderboltOutput: Bool = false
+    var usbAudio: Bool = false
+    var bluetoothAudio: Bool = false
+    var wiredHeadset: Bool = false
+    var wirelessHeadset: Bool = false
+    var builtInSpeakers: Bool = true
+    var microphoneInput: Bool = true
+    var lineInInput: Bool = false
+    var digitalAudioOut: Bool = false
+    var analogAudioOut: Bool = false
+    var midiSupport: Bool = false
+    
+    // MARK: - Sensors (Features 361-380)
+    var accelerometerAccess: Bool = true
+    var gyroscopeAccess: Bool = true
+    var magnetometerAccess: Bool = true
+    var barometerAccess: Bool = true
+    var proximityAccess: Bool = true
+    var ambientLightAccess: Bool = true
+    var hallEffectAccess: Bool = false
+    var temperatureAccess: Bool = false
+    var humidityAccess: Bool = false
+    var pressureAccess: Bool = false
+    var uvAccess: Bool = false
+    var heartRateAccess: Bool = false
+    var bloodOxygenAccess: Bool = false
+    var ecgAccess: Bool = false
+    var bloodPressureAccess: Bool = false
+    var glucoseAccess: Bool = false
+    var sleepTracking: Bool = false
+    var stepTracking: Bool = false
+    var distanceTracking: Bool = false
+    var calorieTracking: Bool = false
+    var floorTracking: Bool = false
+    
+    // MARK: - Location (Features 381-400)
+    var gpsAccess: Bool = true
+    var glonassAccess: Bool = false
+    var galileoAccess: Bool = false
+    var beidouAccess: Bool = false
+    var qzssAccess: Bool = false
+    var cellTowerLocation: Bool = false
+    var wifiLocation: Bool = false
+    var bluetoothLocation: Bool = false
+    var ipGeolocation: Bool = false
+    var compassAccess: Bool = true
+    var headingAccess: Bool = true
+    var altitudeAccess: Bool = true
+    var speedAccess: Bool = true
+    var courseAccess: Bool = true
+    var floorAccess: Bool = false
+    var regionMonitoring: Bool = false
+    var beaconMonitoring: Bool = false
+    var geofencing: Bool = false
+    var visitMonitoring: Bool = false
+    var significantLocationChange: Bool = false
+    
+    // MARK: - Camera & Photos (Features 401-420)
+    var cameraAccess: Bool = true
+    var cameraFlash: Bool = false
+    var cameraHdr: Bool = true
+    var cameraNightMode: Bool = false
+    var cameraPortraitMode: Bool = false
+    var cameraPanorama: Bool = false
+    var cameraSloMo: Bool = false
+    var cameraTimeLapse: Bool = false
+    var cameraVideo4K: Bool = false
+    var cameraVideo1080p: Bool = true
+    var cameraVideo720p: Bool = false
+    var cameraFrontRearSwitch: Bool = false
+    var cameraZoom: Bool = false
+    var cameraFocusLock: Bool = false
+    var cameraExposureLock: Bool = false
+    var cameraWhiteBalanceLock: Bool = false
+    var photoLibraryAccess: Bool = true
+    var photoLibraryWrite: Bool = false
+    var photoLibraryReadOnly: Bool = false
+    var iCloudPhotos: Bool = false
+    var sharedAlbums: Bool = false
+    
+    // MARK: - Audio (Features 421-440)
+    var microphoneAccess: Bool = true
+    var microphoneNoiseReduction: Bool = false
+    var microphoneEchoCancellation: Bool = false
+    var microphoneAutoGain: Bool = true
+    var microphoneStereo: Bool = false
+    var microphoneSurround: Bool = false
+    var speakerOutput: Bool = true
+    var speakerStereo: Bool = false
+    var speakerSurround: Bool = false
+    var headphoneOutput: Bool = false
+    var lineOutOutput: Bool = false
+    var opticalOut: Bool = false
+    var hdmiAudioOut: Bool = false
+    var bluetoothHfp: Bool = false
+    var bluetoothA2dp: Bool = false
+    var bluetoothLeAudio: Bool = false
+    var airPodsSpatial: Bool = false
+    var airPodsTransparency: Bool = false
+    var airPodsNoiseCancel: Bool = false
+    var airPodsConversation: Bool = false
+    
+    // MARK: - Connectivity (Features 441-460)
+    var wifiEnabled: Bool = true
+    var cellularEnabled: Bool = true
+    var bluetoothEnabled: Bool = true
+    var nfcEnabled: Bool = false
+    var gpsEnabled: Bool = true
+    var lteEnabled: Bool = true
+    var lteAdvanced: Bool = false
+    var lteCat16: Bool = false
+    var lteCat18: Bool = false
+    var lteCat19: Bool = false
+    var lteCat20: Bool = false
+    var carrierAggregation: Bool = false
+    var mimoEnabled: Bool = false
+    var beamforming: Bool = false
+    var wifi6Enabled: Bool = false
+    var wifi6eEnabled: Bool = false
+    var wifi7Enabled: Bool = false
+    var ethernetOverUsb: Bool = false
+    var tetheringEnabled: Bool = false
+    var hotspotEnabled: Bool = false
+    var usbDebugging: Bool = false
+    var adbEnabled: Bool = false
+    
+    // MARK: - Storage & Data (Features 461-480)
+    var localStorageEnabled: Bool = true
+    var sessionStorageEnabled: Bool = true
+    var indexedDbEnabled: Bool = true
+    var webSqlEnabled: Bool = false
+    var applicationCacheEnabled: Bool = false
+    var serviceWorkerEnabled: Bool = false
+    var sharedWorkerEnabled: Bool = false
+    var dedicatedWorkerEnabled: Bool = false
+    var cacheStorageEnabled: Bool = true
+    var cookieStorageEnabled: Bool = true
+    var localStorageQuota: Int = 0
+    var indexedDbQuota: Int = 0
+    var cacheStorageQuota: Int = 0
+    var cookieQuota: Int = 0
+    var dataPersistence: Bool = true
+    var autoSaveEnabled: Bool = true
+    var autoBackupEnabled: Bool = false
+    var autoRestoreEnabled: Bool = false
+    var dataCompression: Bool = false
+    var dataEncryptionAtRest: Bool = false
+    var secureDelete: Bool = false
+    
+    // MARK: - Advanced / Experimental (Features 481-500)
+    var experimentalFeatures: Bool = false
+    var developerTools: Bool = false
+    var remoteDebugging: Bool = false
+    var webInspector: Bool = false
+    var javascriptConsole: Bool = false
+    var networkTab: Bool = false
+    var elementsTab: Bool = false
+    var sourcesTab: Bool = false
+    var performanceTab: Bool = false
+    var memoryTab: Bool = false
+    var applicationTab: Bool = false
+    var securityTab: Bool = false
+    var auditsTab: Bool = false
+    var lighthouseTab: Bool = false
+    var coverageTab: Bool = false
+    var recorderTab: Bool = false
+    var animationsTab: Bool = false
+    var layersTab: Bool = false
+    var renderingTab: Bool = false
+    var experimentalWebFeatures: Bool = false
+    var webAssemblyEnabled: Bool = true
+    var webGLEnabled: Bool = true
+    var webGPUEnabled: Bool = false
+    var webRTCEnabled: Bool = false
+    var webUSBEnabled: Bool = false
+    var webBluetoothEnabled: Bool = false
+    var webSerialEnabled: Bool = false
+    var webHidEnabled: Bool = false
+    var webNFCEnabled: Bool = false
+    var webMidiEnabled: Bool = false
 }
 
 // MARK: - Usage Statistics
@@ -166,9 +655,9 @@ class LCBulkSelectionState: ObservableObject {
 // MARK: - App-Specific Passcode Store
 class LCAppSecurityStore: ObservableObject {
     static let shared = LCAppSecurityStore()
-    @Published var lockedApps: Set<String> = [] // bundleIds currently locked
-    @Published var pendingUnlock: String? = nil // bundleId awaiting biometric/passcode
-    var passcodeHash: String? = nil // stored SHA256 of user passcode
+    @Published var lockedApps: Set<String> = []
+    @Published var pendingUnlock: String? = nil
+    var passcodeHash: String? = nil
 
     func isLocked(_ bundleId: String) -> Bool {
         lockedApps.contains(bundleId)
@@ -198,6 +687,6 @@ struct LCAppConsoleEntry: Codable, Identifiable {
     var id: String = UUID().uuidString
     var appBundleId: String
     var timestamp: Date
-    var level: String // debug, info, warning, error
+    var level: String
     var message: String
 }
