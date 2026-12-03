@@ -288,7 +288,7 @@ struct LCWebView: View {
     
         
         guard let appToLaunch = appToLaunch else {
-            errorInfo = "lc.appList.schemeCannotOpenError %@".localizeWithFormat(url.scheme!)
+            errorInfo = "lc.appList.schemeCannotOpenError %@".localizeWithFormat(url.scheme ?? "unknown")
             errorShow = true
             return
         }
@@ -306,7 +306,7 @@ struct LCWebView: View {
             }
         }
         
-        runAppAlertMsg = "lc.webView.pageLaunch %@".localizeWithFormat(appToLaunch.appInfo.displayName()!)
+        runAppAlertMsg = "lc.webView.pageLaunch %@".localizeWithFormat(appToLaunch.appInfo.displayName() ?? "Unknown")
         
         if let doRunApp = await runAppAlert.open(), !doRunApp {
             return
@@ -319,7 +319,9 @@ struct LCWebView: View {
     public func onUniversalLinkDetected(url: URL, bundleIDs: [String]) async {
         var bundleIDToAppDict: [String: LCAppModel] = [:]
         for app in sharedModel.apps {
-            bundleIDToAppDict[app.appInfo.bundleIdentifier()!] = app
+            if let bid = app.appInfo.bundleIdentifier() {
+                bundleIDToAppDict[bid] = app
+            }
         }
         if !LCUtils.appGroupUserDefault.bool(forKey: "LCStrictHiding") || sharedModel.isHiddenAppUnlocked {
             for app in sharedModel.hiddenApps {
@@ -350,7 +352,7 @@ struct LCWebView: View {
             }
         }
         
-        runAppAlertMsg = "lc.webView.pageCanBeOpenIn %@".localizeWithFormat(appToLaunch.appInfo.displayName()!)
+        runAppAlertMsg = "lc.webView.pageCanBeOpenIn %@".localizeWithFormat(appToLaunch.appInfo.displayName() ?? "Unknown")
         if let doRunApp = await runAppAlert.open(), !doRunApp {
             return
         }

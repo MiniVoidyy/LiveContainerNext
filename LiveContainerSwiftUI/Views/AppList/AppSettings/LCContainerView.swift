@@ -255,8 +255,9 @@ struct LCContainerView : View {
     }
     
     func openDataFolder() {
-        let url = URL(string:"shareddocuments://\(LCPath.dataPath.path)/\(container.folderName)")
-        UIApplication.shared.open(url!)
+        if let url = URL(string:"shareddocuments://\(LCPath.dataPath.path)/\(container.folderName)") {
+            UIApplication.shared.open(url)
+        }
     }
     
     func setAsDefault() {

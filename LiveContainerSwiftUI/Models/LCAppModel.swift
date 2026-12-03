@@ -278,10 +278,15 @@ class LCAppModel: ObservableObject, Hashable {
             let newContainer = LCContainer(folderName: newName, name: newName, isShared: uiIsShared)
             uiContainers.append(newContainer)
             if uiSelectedContainer == nil {
-                uiSelectedContainer = newContainer;
+                uiSelectedContainer = newContainer
             }
-            appInfo.containers = uiContainers;
-            newContainer.makeLCContainerInfoPlist(appIdentifier: appInfo.bundleIdentifier()!, keychainGroupId: Int.random(in: 0..<SharedModel.keychainAccessGroupCount))
+            
+            guard let bundleIdentifier = appInfo.bundleIdentifier() else {
+                throw "lc.error.missingBundleId".loc
+            }
+            
+            appInfo.containers = uiContainers
+            newContainer.makeLCContainerInfoPlist(appIdentifier: bundleIdentifier, keychainGroupId: Int.random(in: 0..<SharedModel.keychainAccessGroupCount))
             appInfo.dataUUID = newName
             uiDefaultDataFolder = newName
         }
@@ -321,8 +326,11 @@ class LCAppModel: ObservableObject, Hashable {
                     URLQueryItem(name: "url", value: Data(urlStr.utf8).base64EncodedString())
                 ]
             }
-            if await UIApplication.shared.canOpenURL(openURLComp.url!) {
-                await UIApplication.shared.open(openURLComp.url!)
+            guard let openURL = openURLComp.url else {
+                throw "lc.error.invalidUrl".loc
+            }
+            if await UIApplication.shared.canOpenURL(openURL) {
+                await UIApplication.shared.open(openURL)
                 return
             }
         }
@@ -444,10 +452,12 @@ class LCAppModel: ObservableObject, Hashable {
         } else if multitask, #available(iOS 16.0, *) {
             try await LCUtils.launchMultitaskGuestApp(appInfo.displayName())
         } else {
-            if #available(iOS 26.0, *), FileManager.default.fileExists(atPath: "\(appInfo.bundlePath()!)/Frameworks/MetalANGLE.framework/MetalANGLE") {
-                let fileContents = "\(appInfo.bundlePath()!)/Frameworks/MetalANGLE.framework/MetalANGLE".data(using: .utf8)
-                let fileURL = FileManager.default.urls(for: .libraryDirectory, in: .userDomainMask)[0].appendingPathComponent("preloadLibraries.txt")
-                try fileContents?.write(to: fileURL)
+            if #available(iOS 26.0, *), let bundlePath = appInfo.bundlePath(),
+               FileManager.default.fileExists(atPath: "\(bundlePath)/Frameworks/MetalANGLE.framework/MetalANGLE") {
+                let fileContents = "\(bundlePath)/Frameworks/MetalANGLE.framework/MetalANGLE".data(using: .utf8)
+                if let fileURL = FileManager.default.urls(for: .libraryDirectory, in: .userDomainMask).first {
+                    try fileContents?.write(to: fileURL.appendingPathComponent("preloadLibraries.txt"))
+                }
             }
             LCSharedUtils.launchToGuestApp(withClassicMode: classicMode)
         }
@@ -526,7 +536,12 @@ class LCAppModel: ObservableObject, Hashable {
             uiContainers.append(newContainer)
             uiSelectedContainer = newContainer
             appInfo.containers = uiContainers
-            newContainer.makeLCContainerInfoPlist(appIdentifier: appInfo.bundleIdentifier()!, keychainGroupId: Int.random(in: 0..<SharedModel.keychainAccessGroupCount))
+            
+            guard let bundleIdentifier = appInfo.bundleIdentifier() else {
+                throw "lc.error.missingBundleId".loc
+            }
+            
+            newContainer.makeLCContainerInfoPlist(appIdentifier: bundleIdentifier, keychainGroupId: Int.random(in: 0..<SharedModel.keychainAccessGroupCount))
             appInfo.dataUUID = newName
             uiDefaultDataFolder = newName
         }
@@ -565,10 +580,12 @@ class LCAppModel: ObservableObject, Hashable {
                 await delegate?.jitLaunch(appName: self.appInfo.displayName(), classicMode: classicMode)
             }
         } else {
-            if #available(iOS 26.0, *), FileManager.default.fileExists(atPath: "\(appInfo.bundlePath()!)/Frameworks/MetalANGLE.framework/MetalANGLE") {
-                let fileContents = "\(appInfo.bundlePath()!)/Frameworks/MetalANGLE.framework/MetalANGLE".data(using: .utf8)
-                let fileURL = FileManager.default.urls(for: .libraryDirectory, in: .userDomainMask)[0].appendingPathComponent("preloadLibraries.txt")
-                try fileContents?.write(to: fileURL)
+            if #available(iOS 26.0, *), let bundlePath = appInfo.bundlePath(),
+               FileManager.default.fileExists(atPath: "\(bundlePath)/Frameworks/MetalANGLE.framework/MetalANGLE") {
+                let fileContents = "\(bundlePath)/Frameworks/MetalANGLE.framework/MetalANGLE".data(using: .utf8)
+                if let fileURL = FileManager.default.urls(for: .libraryDirectory, in: .userDomainMask).first {
+                    try fileContents?.write(to: fileURL.appendingPathComponent("preloadLibraries.txt"))
+                }
             }
             LCSharedUtils.launchToGuestApp(withClassicMode: classicMode)
         }
@@ -721,8 +738,9 @@ class LCAppModel: ObservableObject, Hashable {
         if supportedLanguages != nil {
             return
         }
+        guard let bundlePath = appInfo.bundlePath() else { return }
         supportedLanguages = []
-        let fileURLs = try fm.contentsOfDirectory(at: URL(fileURLWithPath: appInfo.bundlePath()!) , includingPropertiesForKeys: nil)
+        let fileURLs = try fm.contentsOfDirectory(at: URL(fileURLWithPath: bundlePath), includingPropertiesForKeys: nil)
         for fileURL in fileURLs {
             let attributes = try fm.attributesOfItem(atPath: fileURL.path)
             let fileType = attributes[.type] as? FileAttributeType

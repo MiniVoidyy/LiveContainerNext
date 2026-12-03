@@ -255,7 +255,7 @@ extension String: @retroactive LocalizedError {
     private static var enBundle : Bundle? = {
         let language = "en"
         let path = Bundle.main.path(forResource:language, ofType: "lproj")
-        let bundle = Bundle(path: path!)
+        guard let path, let bundle = Bundle(path: path) else { return nil }
         return bundle
     }()
     

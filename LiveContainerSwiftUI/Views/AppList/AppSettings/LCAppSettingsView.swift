@@ -76,7 +76,7 @@ struct LCAppSettingsView: View {
                             Text("lc.appSettings.tweakFolder".loc)
                                 .foregroundColor(.primary)
                             Spacer()
-                            Text(model.uiTweakFolder == nil ? "None" : model.uiTweakFolder!)
+                            Text(model.uiTweakFolder ?? "None")
                                 .multilineTextAlignment(.trailing)
                         }
                     }
@@ -87,7 +87,7 @@ struct LCAppSettingsView: View {
                         Text("lc.appSettings.tweakFolder".loc)
                             .foregroundColor(.primary)
                         Spacer()
-                        Text(model.uiTweakFolder == nil ? "lc.common.none".loc : model.uiTweakFolder!)
+                        Text(model.uiTweakFolder ?? "lc.common.none".loc)
                             .foregroundColor(.gray)
                             .multilineTextAlignment(.trailing)
                     }
@@ -260,7 +260,7 @@ struct LCAppSettingsView: View {
                     Picker(selection: $model.uiSelected32BitEmulator) {
                         ForEach(sharedModel.arm32EmuApps, id: \.self) { app in
                             Text("lc.common.default".loc).tag("")
-                            Text(app.appInfo.displayName()).tag(app.appInfo.relativeBundlePath!)
+                            Text(app.appInfo.displayName()).tag(app.appInfo.relativeBundlePath ?? "")
                         }
                     } label: {
                         Text("lc.appSettings.selected32BitEmulator".loc)
@@ -534,7 +534,7 @@ struct LCAppSettingsView: View {
             text: $renameFolderInput.initVal,
             placeholder: "",
             action: { newText in
-                renameFolderInput.close(result: newText!)
+                renameFolderInput.close(result: newText ?? "")
             },
             actionCancel: {_ in
                 renameFolderInput.close(result: "")
@@ -699,12 +699,14 @@ struct LCAppSettingsView: View {
                 }
                 
 //                DispatchQueue.main.asyncAfter(deadline: .now() + 3) {
-                    if container!.bookmarkResolved {
-                        container!.makeLCContainerInfoPlist(appIdentifier: appInfo.bundleIdentifier()!, keychainGroupId: freeKeyChainGroup)
+                    if container.bookmarkResolved {
+                        if let bundleId = appInfo.bundleIdentifier() {
+                            container.makeLCContainerInfoPlist(appIdentifier: bundleId, keychainGroupId: freeKeyChainGroup)
+                        }
                     }
 //                }
             }
-            model.uiContainers.append(container!)
+            model.uiContainers.append(container)
             appInfo.containers = model.uiContainers;
             if model.uiSelectedContainer == nil {
                 model.uiSelectedContainer = container;
