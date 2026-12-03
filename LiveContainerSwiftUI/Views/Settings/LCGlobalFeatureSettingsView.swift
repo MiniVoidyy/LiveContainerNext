@@ -77,6 +77,8 @@ struct LCGlobalFeatureSettingsView: View {
                 
                 Toggle("Biometric Unlock", isOn: $sharedModel.biometricEnabled)
                 
+                Toggle("Disable Analytics Globally", isOn: $sharedModel.analyticsDisableEnabled)
+                
                 HStack {
                     Text("Auto-lock after")
                     Spacer()

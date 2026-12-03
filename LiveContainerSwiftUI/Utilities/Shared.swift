@@ -136,6 +136,7 @@ class SharedModel: ObservableObject {
     @Published var globalPasscodeEnabled: Bool = false
     @Published var globalPasscodeHash: String? = nil
     @Published var biometricEnabled: Bool = false
+    @Published var analyticsDisableEnabled: Bool = false // global analytics disable
     @Published var autoLockMinutes: Int = 0
 
     // MARK: - App-Specific Feature Sets

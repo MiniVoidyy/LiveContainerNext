@@ -188,6 +188,33 @@ struct LCAppFeatureSettingsView: View {
                     set: { app.uiFeatureSet.appExpirationDate = $0 }
                 ), displayedComponents: .date)
             }
+            
+            // MARK: - App Clips & App Store (Features 66-70)
+            Section("App Clips & Store") {
+                Toggle("Auto-Create App Clips", isOn: $app.uiFeatureSet.appClipsAutoCreateEnabled)
+                Toggle("Disable Analytics", isOn: $app.uiFeatureSet.analyticsDisableEnabled)
+                Toggle("Background App Refresh", isOn: $app.uiFeatureSet.backgroundAppRefreshEnabled)
+                Toggle("Always Allow Location", isOn: $app.uiFeatureSet.locationAlwaysAllowEnabled)
+                Toggle("Notification Permission", isOn: $app.uiFeatureSet.notificationPermissionEnabled)
+            }
+            
+            // MARK: - Siri & Data (Features 71-75)
+            Section("Siri & Data") {
+                Toggle("Siri & Search Integration", isOn: $app.uiFeatureSet.siriSearchIntegrationEnabled)
+                Toggle("Low Data Mode", isOn: $app.uiFeatureSet.lowDataModeEnabled)
+                Toggle("Energy Saver Mode", isOn: $app.uiFeatureSet.energySaverModeEnabled)
+                Toggle("File Access Control", isOn: $app.uiFeatureSet.fileAccessControlEnabled)
+                Toggle("Per-App Mic Control", isOn: $app.uiFeatureSet.microphoneAccessPerAppEnabled)
+            }
+            
+            // MARK: - System & Sync (Features 76-80)
+            Section("System & Sync") {
+                Toggle("Screen Time Limits", isOn: $app.uiFeatureSet.screenTimeLimitsEnabled)
+                Toggle("App Group Sync", isOn: $app.uiFeatureSet.appGroupSyncEnabled)
+                Toggle("Keychain Sync", isOn: $app.uiFeatureSet.keychainSyncEnabled)
+                Toggle("iCloud Sync", isOn: $app.uiFeatureSet.iCloudSyncEnabled)
+                Toggle("ATS Bypass", isOn: $app.uiFeatureSet.atsBypassEnabled)
+            }
         }
         .navigationTitle("Features")
         .navigationBarTitleDisplayMode(.inline)

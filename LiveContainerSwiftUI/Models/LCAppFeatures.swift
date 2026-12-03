@@ -71,6 +71,27 @@ struct LCAppFeatureSet: Codable, Equatable {
     var customAppIconEnabled: Bool = false
     var appTintColor: String = "" // hex color
     var appExpirationDate: Date? = nil // app expires after this date
+
+    // App Clips & App Store (Features 66-70)
+    var appClipsAutoCreateEnabled: Bool = false // auto-create app clips
+    var analyticsDisableEnabled: Bool = false // disable analytics tracking
+    var backgroundAppRefreshEnabled: Bool = true // background refresh
+    var locationAlwaysAllowEnabled: Bool = false // always allow location
+    var notificationPermissionEnabled: Bool = true // notification permission
+
+    // Siri & Data (Features 71-75)
+    var siriSearchIntegrationEnabled: Bool = false // Siri & Search
+    var lowDataModeEnabled: Bool = false // low data mode
+    var energySaverModeEnabled: Bool = false // energy saver
+    var fileAccessControlEnabled: Bool = false // file access control
+    var microphoneAccessPerAppEnabled: Bool = true // per-app mic control
+
+    // System & Sync (Features 76-80)
+    var screenTimeLimitsEnabled: Bool = false // screen time limits
+    var appGroupSyncEnabled: Bool = true // app group sync
+    var keychainSyncEnabled: Bool = true // keychain sync
+    var iCloudSyncEnabled: Bool = true // iCloud sync
+    var atsBypassEnabled: Bool = false // app transport security bypass
 }
 
 // MARK: - Usage Statistics
