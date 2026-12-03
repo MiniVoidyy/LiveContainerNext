@@ -699,21 +699,24 @@ struct LCAppSettingsView: View {
                 }
                 
 //                DispatchQueue.main.asyncAfter(deadline: .now() + 3) {
-                    if container.bookmarkResolved {
+                    if let resolvedContainer = container,
+                       resolvedContainer.bookmarkResolved {
                         if let bundleId = appInfo.bundleIdentifier() {
-                            container.makeLCContainerInfoPlist(appIdentifier: bundleId, keychainGroupId: freeKeyChainGroup)
+                            resolvedContainer.makeLCContainerInfoPlist(appIdentifier: bundleId, keychainGroupId: freeKeyChainGroup)
                         }
                     }
 //                }
             }
-            model.uiContainers.append(container)
-            appInfo.containers = model.uiContainers;
-            if model.uiSelectedContainer == nil {
-                model.uiSelectedContainer = container;
-            }
-            if model.uiDefaultDataFolder == nil {
-                model.uiDefaultDataFolder = url.lastPathComponent
-                appInfo.dataUUID = url.lastPathComponent
+            if let resolvedContainer = container {
+                model.uiContainers.append(resolvedContainer)
+                appInfo.containers = model.uiContainers
+                if model.uiSelectedContainer == nil {
+                    model.uiSelectedContainer = resolvedContainer
+                }
+                if model.uiDefaultDataFolder == nil {
+                    model.uiDefaultDataFolder = url.lastPathComponent
+                    appInfo.dataUUID = url.lastPathComponent
+                }
             }
 
         } catch {
