@@ -23,25 +23,21 @@ struct LCTabView: View {
     
     var body: some View {
         TabView(selection: $sharedModel.selectedTab) {
-            if DataManager.shared.model.multiLCStatus != 2 {
-                LCSourcesView()
-                    .tabItem {
-                        Label("lc.tabView.sources".loc, systemImage: "books.vertical")
-                    }
-                    .tag(LCTabIdentifier.sources)
-            }
+            LCSourcesView()
+                .tabItem {
+                    Label("lc.tabView.sources".loc, systemImage: "books.vertical")
+                }
+                .tag(LCTabIdentifier.sources)
             LCAppListView()
                 .tabItem {
                     Label("lc.tabView.apps".loc, systemImage: "square.stack.3d.up.fill")
                 }
                 .tag(LCTabIdentifier.apps)
-            if DataManager.shared.model.multiLCStatus != 2 {
-                LCTweaksView()
-                    .tabItem{
-                        Label("lc.tabView.tweaks".loc, systemImage: "wrench.and.screwdriver")
-                    }
-                    .tag(LCTabIdentifier.tweaks)
-            }
+            LCTweaksView()
+                .tabItem{
+                    Label("lc.tabView.tweaks".loc, systemImage: "wrench.and.screwdriver")
+                }
+                .tag(LCTabIdentifier.tweaks)
             
             LCSettingsView()
                 .tabItem {

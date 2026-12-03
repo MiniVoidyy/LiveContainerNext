@@ -581,6 +581,227 @@ struct LCAppFeatureSet: Codable, Equatable {
     var webHidEnabled: Bool = false
     var webNFCEnabled: Bool = false
     var webMidiEnabled: Bool = false
+    
+    // MARK: - AI / ML Features (Features 501-520)
+    var aiAssistantEnabled: Bool = false
+    var onDeviceMLEnabled: Bool = false
+    var coreMLModelCompilation: Bool = false
+    var visionFrameworkEnabled: Bool = false
+    var naturalLanguageEnabled: Bool = false
+    var speechRecognitionEnabled: Bool = false
+    var soundAnalysisEnabled: Bool = false
+    var sentimentAnalysisEnabled: Bool = false
+    var textRecognitionEnabled: Bool = false
+    var faceDetectionEnabled: Bool = false
+    var bodyPoseDetectionEnabled: Bool = false
+    var handPoseDetectionEnabled: Bool = false
+    var animalPoseDetectionEnabled: Bool = false
+    var objectDetectionEnabled: Bool = false
+    var imageClassificationEnabled: Bool = false
+    var barcodeDetectionEnabled: Bool = false
+    var textDetectionEnabled: Bool = false
+    var rectangleDetectionEnabled: Bool = false
+    var horizonDetectionEnabled: Bool = false
+    var customMLModelsEnabled: Bool = false
+    
+    // MARK: - Gaming Features (Features 521-540)
+    var gameControllerHaptics: Bool = false
+    var gameModeEnabled: Bool = false
+    var metalFXUpscaling: Bool = false
+    var variableRateShading: Bool = false
+    var meshShaders: Bool = false
+    var rayTracingEnabled: Bool = false
+    var dlssEnabled: Bool = false
+    var fsrEnabled: Bool = false
+    var xessEnabled: Bool = false
+    var hdrGamingEnabled: Bool = false
+    var highRefreshRateGaming: Bool = false
+    var lowLatencyMode: Bool = false
+    var vsyncEnabled: Bool = true
+    var tripleBuffering: Bool = false
+    var framePacing: Bool = false
+    var gpuFrequencyScaling: Bool = false
+    var gameCenterIntegration: Bool = false
+    var replayKitRecording: Bool = false
+    var gameKitMatchmaking: Bool = false
+    var gameKitLeaderboards: Bool = false
+    
+    // MARK: - Automation / Shortcuts (Features 541-560)
+    var shortcutsAutomation: Bool = false
+    var personalAutomation: Bool = false
+    var homeAutomation: Bool = false
+    var focusFilters: Bool = false
+    var scheduledAutomation: Bool = false
+    var locationBasedAutomation: Bool = false
+    var nfcTagAutomation: Bool = false
+    var bluetoothAutomation: Bool = false
+    var wifiAutomation: Bool = false
+    var timeOfDayAutomation: Bool = false
+    var batteryStateAutomation: Bool = false
+    var chargingAutomation: Bool = false
+    var appLaunchAutomation: Bool = false
+    var shortcutInputVariables: Bool = false
+    var shortcutOutputVariables: Bool = false
+    var shortcutDictionaries: Bool = false
+    var shortcutLists: Bool = false
+    var shortcutMenus: Bool = false
+    var shortcutAlerts: Bool = false
+    var shortcutNotifications: Bool = false
+    
+    // MARK: - Cloud / Backend (Features 561-580)
+    var cloudKitDatabase: Bool = false
+    var cloudKitSyncEngine: Bool = false
+    var cloudKitSharing: Bool = false
+    var cloudKitSubscriptions: Bool = false
+    var cloudKitWebServices: Bool = false
+    var firebaseAuthEnabled: Bool = false
+    var firebaseFirestoreEnabled: Bool = false
+    var firebaseStorageEnabled: Bool = false
+    var firebaseMessagingEnabled: Bool = false
+    var firebaseAnalyticsEnabled: Bool = false
+    var firebaseCrashlyticsEnabled: Bool = false
+    var firebasePerformanceEnabled: Bool = false
+    var firebaseRemoteConfigEnabled: Bool = false
+    var firebaseDynamicLinksEnabled: Bool = false
+    var firebaseAppCheckEnabled: Bool = false
+    var amplifyEnabled: Bool = false
+    var awsS3Enabled: Bool = false
+    var awsDynamoDBEnabled: Bool = false
+    var awsLambdaEnabled: Bool = false
+    var azureFunctionsEnabled: Bool = false
+    
+    // MARK: - Privacy / Anonymity (Features 581-600)
+    var torEnabled: Bool = false
+    var vpnAlwaysOn: Bool = false
+    var dnsOverTor: Bool = false
+    var proxyChainEnabled: Bool = false
+    var macAddressRandomization: Bool = false
+    var bluetoothAddressRandomization: Bool = false
+    var wifiRandomization: Bool = false
+    var carrierNameSpoofing: Bool = false
+    var deviceNameSpoofing: Bool = false
+    var modelIdentifierSpoofing: Bool = false
+    var osVersionSpoofing: Bool = false
+    var buildNumberSpoofing: Bool = false
+    var udidSpoofing: Bool = false
+    var advertisingIdentifierReset: Bool = false
+    var advertisingTrackingOptOut: Bool = false
+    var identifierForVendorReset: Bool = false
+    var hardwareSerialSpoofing: Bool = false
+    var bootTimeSpoofing: Bool = false
+    var uptimeSpoofing: Bool = false
+    var timezoneOffsetSpoofing: Bool = false
+    
+    // MARK: - Enterprise / MDM (Features 601-620)
+    var mdmEnrollmentEnabled: Bool = false
+    var mdmProfileInstallation: Bool = false
+    var mdmAppConfiguration: Bool = false
+    var mdmRemoteWipe: Bool = false
+    var mdmRemoteLock: Bool = false
+    var mdmLocationTracking: Bool = false
+    var mdmDeviceInventory: Bool = false
+    var mdmAppInventory: Bool = false
+    var mdmCertificateManagement: Bool = false
+    var mdmVPNConfiguration: Bool = false
+    var mdmWiFiConfiguration: Bool = false
+    var mdmEmailConfiguration: Bool = false
+    var mdmExchangeConfiguration: Bool = false
+    var mdmRestrictionsPayload: Bool = false
+    var mdmPasscodePolicy: Bool = false
+    var mdmOSUpdateManagement: Bool = false
+    var mdmAppDistribution: Bool = false
+    var mdmContentFiltering: Bool = false
+    var mdmGlobalProxy: Bool = false
+    var mdmSingleAppMode: Bool = false
+    var mdmAutonomousSingleAppMode: Bool = false
+    
+    // MARK: - Developer / Productivity (Features 621-640)
+    var xcodeIntegration: Bool = false
+    var swiftPlaygroundsSupport: Bool = false
+    var sourceControlIntegration: Bool = false
+    var githubIntegration: Bool = false
+    var gitlabIntegration: Bool = false
+    var bitbucketIntegration: Bool = false
+    var ciCdIntegration: Bool = false
+    var testFlightAutomation: Bool = false
+    var appStoreConnectAPI: Bool = false
+    var notarizationService: Bool = false
+    var codeSigningAutomation: Bool = false
+    var provisioningProfileManagement: Bool = false
+    var entitlementsManagement: Bool = false
+    var frameworkEmbedding: Bool = false
+    var xcframeworkSupport: Bool = false
+    var swiftPackageManager: Bool = false
+    var cocoapodsIntegration: Bool = false
+    var carthageIntegration: Bool = false
+    var mintPackageManager: Bool = false
+    var homebrewIntegration: Bool = false
+    
+    // MARK: - Health / Fitness (Features 641-660)
+    var healthKitWorkoutTracking: Bool = false
+    var healthKitActivityRings: Bool = false
+    var healthKitHeartRate: Bool = false
+    var healthKitHeartRateVariability: Bool = false
+    var healthKitVO2Max: Bool = false
+    var healthKitRestingHeartRate: Bool = false
+    var healthKitWalkingSteadiness: Bool = false
+    var healthKitSleepTracking: Bool = false
+    var healthKitMindfulness: Bool = false
+    var healthKitNutrition: Bool = false
+    var healthKitHydration: Bool = false
+    var healthKitCycleTracking: Bool = false
+    var healthKitSymptoms: Bool = false
+    var healthKitVitals: Bool = false
+    var healthKitLabs: Bool = false
+    var healthKitImmunizations: Bool = false
+    var healthKitMedications: Bool = false
+    var healthKitAllergies: Bool = false
+    var healthKitConditions: Bool = false
+    var healthKitClinicalRecords: Bool = false
+    
+    // MARK: - AR / VR (Features 661-680)
+    var arKitEnabled: Bool = false
+    var arKitWorldTracking: Bool = false
+    var arKitFaceTracking: Bool = false
+    var arKitBodyTracking: Bool = false
+    var arKitObjectDetection: Bool = false
+    var arKitImageTracking: Bool = false
+    var arKitPlaneDetection: Bool = false
+    var arKitSceneReconstruction: Bool = false
+    var arKitCollaboration: Bool = false
+    var arKitPeopleOcclusion: Bool = false
+    var realityKitEnabled: Bool = false
+    var realityComposerEnabled: Bool = false
+    var metalRayTracing: Bool = false
+    var metalMeshShaders: Bool = false
+    var metalTileShaders: Bool = false
+    var metalComputeShaders: Bool = false
+    var visionOSCompatibility: Bool = false
+    var spatialComputingEnabled: Bool = false
+    var immersiveSpaceEnabled: Bool = false
+    var volumetricWindowEnabled: Bool = false
+    
+    // MARK: - Social / Communication (Features 681-700)
+    var messagesIntegration: Bool = false
+    var mailIntegration: Bool = false
+    var facetimeIntegration: Bool = false
+    var contactsIntegration: Bool = false
+    var shareSheetIntegration: Bool = false
+    var airDropIntegration: Bool = false
+    var nearbyInteraction: Bool = false
+    var multipeerConnectivity: Bool = false
+    var gameKitVoiceChat: Bool = false
+    var callKitIntegration: Bool = false
+    var voipPushNotifications: Bool = false
+    var pushKitIntegration: Bool = false
+    var sipIntegration: Bool = false
+    var webrtcIntegration: Bool = false
+    var matrixIntegration: Bool = false
+    var signalIntegration: Bool = false
+    var telegramIntegration: Bool = false
+    var discordIntegration: Bool = false
+    var slackIntegration: Bool = false
+    var teamsIntegration: Bool = false
 }
 
 // MARK: - Usage Statistics
