@@ -95,10 +95,8 @@ struct LCAppListView : View, LCAppBannerDelegate, LCAppModelDelegate {
     var filteredApps: [LCAppModel] {
         let recentBundleIds = Set(sharedModel.recentApps)
         let apps = sortedApps.filter { app in
-            let categoryMatch = sharedModel.selectedCategory == .all || sharedModel.appCategories[app.appInfo.bundleIdentifier() ?? ""] == sharedModel.selectedCategory
-            // When showing recent apps section, exclude them from main list to avoid duplication
-            let notRecent = sharedModel.selectedCategory == .all ? !recentBundleIds.contains(app.appInfo.bundleIdentifier() ?? "") : true
-            return categoryMatch && notRecent
+            let notRecent = !recentBundleIds.contains(app.appInfo.bundleIdentifier() ?? "")
+            return notRecent
         }
         if searchContext.debouncedQuery.isEmpty {
             return apps
@@ -111,9 +109,7 @@ struct LCAppListView : View, LCAppBannerDelegate, LCAppModelDelegate {
     }
     
     var filteredHiddenApps: [LCAppModel] {
-        let apps = sortedHiddenApps.filter { app in
-            sharedModel.selectedCategory == .all || sharedModel.appCategories[app.appInfo.bundleIdentifier() ?? ""] == sharedModel.selectedCategory
-        }
+        let apps = sortedHiddenApps
         if searchContext.debouncedQuery.isEmpty || !sharedModel.isHiddenAppUnlocked {
             return apps
         } else {
@@ -146,26 +142,8 @@ struct LCAppListView : View, LCAppBannerDelegate, LCAppModelDelegate {
                 .hidden()
                 
                 LazyVStack {
-                    // Category Picker
-                    VStack(alignment: .leading, spacing: 6) {
-                        Text("Category")
-                            .font(.caption)
-                            .foregroundColor(.gray)
-                        Picker("", selection: $sharedModel.selectedCategory) {
-                            ForEach(SharedModel.AppCategory.allCases, id: \.self) { category in
-                                HStack(spacing: 6) {
-                                    Image(systemName: category.icon)
-                                    Text(category.displayName)
-                                }.tag(category)
-                            }
-                        }
-                        .pickerStyle(.segmented)
-                    }
-                    .padding(.horizontal, 12)
-                    .padding(.top, 8)
-                    
                     // Recent Apps Section
-                    if !recentApps.isEmpty && sharedModel.selectedCategory == .all {
+                    if !recentApps.isEmpty {
                         VStack(alignment: .leading, spacing: 8) {
                             HStack {
                                 Text("Recent Apps")

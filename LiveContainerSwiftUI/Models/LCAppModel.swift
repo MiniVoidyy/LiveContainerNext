@@ -60,14 +60,6 @@ class LCAppModel: ObservableObject, Hashable {
             appInfo.isFavorite = uiIsFavorite
         }
     }
-    /// App category for organization
-    @Published var uiCategory : SharedModel.AppCategory = .other {
-        didSet {
-            if let bundleId = appInfo.bundleIdentifier() {
-                DataManager.shared.model.setCategory(uiCategory, for: bundleId)
-            }
-        }
-    }
     /// Per-app feature toggles (security, performance, integration, debug)
     @Published var uiFeatureSet : LCAppFeatureSet = LCAppFeatureSet() {
         didSet {
@@ -227,7 +219,6 @@ class LCAppModel: ObservableObject, Hashable {
         self.uiIsLocked = appInfo.isLocked
         self.uiIsShared = appInfo.isShared
         self.uiIsFavorite = appInfo.isFavorite
-        self.uiCategory = DataManager.shared.model.category(for: appInfo.bundleIdentifier() ?? "")
         self.uiFeatureSet = DataManager.shared.model.featureSet(for: appInfo.bundleIdentifier() ?? "")
         self.uiSelectedLanguage = appInfo.selectedLanguage ?? ""
         self.uiDefaultDataFolder = appInfo.dataUUID

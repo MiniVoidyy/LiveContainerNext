@@ -71,43 +71,6 @@ class SharedModel: ObservableObject {
     // MARK: - Recent Apps
     @Published var recentApps: [String] = [] // bundle identifiers
     
-    // MARK: - App Categories
-    enum AppCategory: String, CaseIterable, Codable {
-        case all = "All"
-        case games = "Games"
-        case productivity = "Productivity"
-        case utilities = "Utilities"
-        case social = "Social"
-        case entertainment = "Entertainment"
-        case other = "Other"
-        
-        var displayName: String {
-            switch self {
-            case .all: return "All Apps"
-            case .games: return "Games"
-            case .productivity: return "Productivity"
-            case .utilities: return "Utilities"
-            case .social: return "Social"
-            case .entertainment: return "Entertainment"
-            case .other: return "Other"
-            }
-        }
-        var icon: String {
-            switch self {
-            case .all: return "square.grid.2x2"
-            case .games: return "gamecontroller"
-            case .productivity: return "briefcase"
-            case .utilities: return "wrench.and.screwdriver"
-            case .social: return "bubble.left.and.bubble.right"
-            case .entertainment: return "tv"
-            case .other: return "questionmark.circle"
-            }
-        }
-    }
-    
-    @Published var appCategories: [String: AppCategory] = [:] // bundleId -> category
-    @Published var selectedCategory: AppCategory = .all
-    
     // MARK: - Theme
     enum AppTheme: String, CaseIterable, Codable {
         case system = "System"
@@ -191,29 +154,6 @@ class SharedModel: ObservableObject {
     
     func clearRecentApps() {
         recentApps.removeAll()
-    }
-    
-    // MARK: - Category Management
-    func category(for bundleId: String) -> AppCategory {
-        return appCategories[bundleId] ?? .other
-    }
-    
-    func setCategory(_ category: AppCategory, for bundleId: String) {
-        appCategories[bundleId] = category
-    }
-    
-    func apps(in category: AppCategory) -> [LCAppModel] {
-        if category == .all {
-            return apps
-        }
-        return apps.filter { appCategories[$0.appInfo.bundleIdentifier() ?? ""] == category }
-    }
-    
-    func hiddenApps(in category: AppCategory) -> [LCAppModel] {
-        if category == .all {
-            return hiddenApps
-        }
-        return hiddenApps.filter { appCategories[$0.appInfo.bundleIdentifier() ?? ""] == category }
     }
     
     // MARK: - Feature Set Management
