@@ -37,7 +37,7 @@ extension LCAppModel {
             
             if let bundleIdentifier = appInfo.bundleIdentifier() {
                 newContainer.makeLCContainerInfoPlist(appIdentifier: bundleIdentifier, keychainGroupId: Int.random(in: 0..<SharedModel.keychainAccessGroupCount))
-                LCLaunchCache.shared.setContainerURL(newContainer.containerURL, forKey: "\(bundleId)-\(newName)")
+                LCLaunchCache.shared.setContainerURL(newContainer.containerURL, forKey: "\(bundleIdentifier)-\(newName)")
             }
             appInfo.dataUUID = newName
             uiDefaultDataFolder = newName

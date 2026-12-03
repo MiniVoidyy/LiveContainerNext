@@ -71,7 +71,9 @@ class SharedModel: ObservableObject {
     // MARK: - Recent Apps
     @Published var recentApps: [String] = [] // bundle identifiers
     
-    // MARK: - Theme
+    // MARK: - App Clips Auto-Install / Auto-Delete
+    @Published var appClipsAutoInstallOnAppInstall: Bool = false // auto-install app clips when installing an app
+    @Published var appClipsAutoDeleteOnAppDelete: Bool = false // auto-delete app clips when deleting an app
     enum AppTheme: String, CaseIterable, Codable {
         case system = "System"
         case light = "Light"

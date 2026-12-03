@@ -79,6 +79,9 @@ struct LCGlobalFeatureSettingsView: View {
                 
                 Toggle("Disable Analytics Globally", isOn: $sharedModel.analyticsDisableEnabled)
                 
+                Toggle("Auto-Install App Clips on App Install", isOn: $sharedModel.appClipsAutoInstallOnAppInstall)
+                Toggle("Auto-Delete App Clips on App Delete", isOn: $sharedModel.appClipsAutoDeleteOnAppDelete)
+                
                 HStack {
                     Text("Auto-lock after")
                     Spacer()
